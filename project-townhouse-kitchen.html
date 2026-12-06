@@ -46,7 +46,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-phone:hover{color:var(--green)}
 .btn-nav{background:var(--green);color:white;padding:9px 20px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;white-space:nowrap}
 .btn-nav:hover{background:var(--green-dk)}
-.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px}
+.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px;position:relative}
+.hamburger::after{content:'';position:absolute;inset:-13px -9px}
 .hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
@@ -703,6 +704,7 @@ document.addEventListener('click', function(e){
 <!-- Accessibility Widget -->
 <style>
 #a11y-btn{position:fixed;bottom:18px;left:18px;z-index:9990;width:28px;height:28px;border-radius:50%;background:rgba(80,80,80,0.35);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s;}
+#a11y-btn::after{content:'';position:absolute;inset:-8px}
 #a11y-btn:hover{background:rgba(80,80,80,0.6);}
 #a11y-panel{position:fixed;bottom:54px;left:18px;z-index:9989;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:14px 16px;width:190px;display:none;font-family:Inter,sans-serif;}
 #a11y-panel.open{display:block;}

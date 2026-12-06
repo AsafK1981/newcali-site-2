@@ -1630,14 +1630,14 @@ document.addEventListener('click', function(e){
           <input type="hidden" name="subject" value="New Lead - New Cali Construction Website">
           <input type="hidden" name="from_name" value="New Cali Construction Website">
           <div class="form-row">
-            <div class="fg"><label>First Name</label><input type="text" name="first_name" id="fn" placeholder="John" required></div>
-            <div class="fg"><label>Last Name</label><input type="text" name="last_name" id="ln" placeholder="Smith"></div>
+            <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
+            <div class="fg"><label for="ln">Last Name</label><input type="text" name="last_name" id="ln" autocomplete="family-name" placeholder="Smith"></div>
           </div>
-          <div class="fg"><label>Email</label><input type="email" name="email" id="em" placeholder="john@email.com" required></div>
+          <div class="fg"><label for="em">Email</label><input type="email" name="email" id="em" autocomplete="email" placeholder="john@email.com" required></div>
           <div class="fg"><label for="phone">Phone (optional)</label><input type="tel" name="phone" id="phone" autocomplete="tel" maxlength="40" placeholder="(310) 555-0123"></div>
-          <div class="fg"><label>Project ZIP Code</label><input type="text" name="zip" inputmode="numeric" placeholder="90232"></div>
+          <div class="fg"><label for="zip">Project ZIP Code</label><input type="text" name="zip" id="zip" autocomplete="postal-code" inputmode="numeric" placeholder="90232"></div>
           <div class="fg">
-            <label>What project are you interested in?</label>
+            <label for="proj">What project are you interested in?</label>
             <select name="project" id="proj">
               <option value="">Choose an option</option>
               <option>Kitchen Remodeling</option>
@@ -1647,7 +1647,7 @@ document.addEventListener('click', function(e){
               <option>Other</option>
             </select>
           </div>
-          <div class="fg"><label>Message</label><textarea name="message" id="msg" placeholder="Tell us about your project..."></textarea></div>
+          <div class="fg"><label for="msg">Message</label><textarea name="message" id="msg" placeholder="Tell us about your project..."></textarea></div>
           <p style="font-size:12px;color:var(--green-dk);font-weight:600;text-align:center;margin:2px 0 10px;letter-spacing:.01em;">Show up Day 1. Fixed price. Scope in writing.<br>A promise, not a slogan.</p>
           <button type="submit" class="form-btn">Send</button>
         </form>
@@ -2631,9 +2631,9 @@ document.addEventListener('DOMContentLoaded', function() {
         <input type="hidden" name="access_key" value="3f2d97e0-cedd-4b40-9bfc-72cab8332e94">
         <input type="hidden" name="to" value="Info@NewCaliConstruction.com">
         <input type="hidden" name="subject" value="Exit Intent Lead - New Cali Construction">
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="email" name="email" placeholder="Your email" required>
-        <input type="tel" name="phone" placeholder="Phone number (optional)">
+        <input type="text" name="name" autocomplete="name" placeholder="Your name" aria-label="Your name" required>
+        <input type="email" name="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
+        <input type="tel" name="phone" autocomplete="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)">
         <button type="submit" class="exit-submit">Yes, Send Me a Free Estimate →</button>
       </form>
       <span class="exit-skip" onclick="closeExit()">No thanks, I'll pass on a free estimate</span>

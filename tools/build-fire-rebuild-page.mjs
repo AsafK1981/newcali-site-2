@@ -261,14 +261,14 @@ ${ldService}
         <input type="hidden" name="subject" value="New Lead (Fire Rebuild) - New Cali Construction Website">
         <input type="hidden" name="service_line" value="Fire Rebuild / Smoke Damage">
         <div class="form-row">
-          <div class="fg"><label>First Name</label><input type="text" name="first_name" id="fn" placeholder="John" required></div>
-          <div class="fg"><label>Last Name</label><input type="text" name="last_name" placeholder="Smith"></div>
+          <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
+          <div class="fg"><label for="ln">Last Name</label><input type="text" name="last_name" id="ln" autocomplete="family-name" placeholder="Smith"></div>
         </div>
-        <div class="fg"><label>Email</label><input type="email" name="email" id="em" placeholder="john@email.com" required></div>
-        <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(310) 555-0000"></div>
-        <div class="fg"><label>Property ZIP Code</label><input type="text" name="zip" inputmode="numeric" placeholder="90272"></div>
+        <div class="fg"><label for="em">Email</label><input type="email" name="email" id="em" autocomplete="email" placeholder="john@email.com" required></div>
+        <div class="fg"><label for="ph">Phone</label><input type="tel" name="phone" id="ph" autocomplete="tel" placeholder="(310) 555-0000"></div>
+        <div class="fg"><label for="zip">Property ZIP Code</label><input type="text" name="zip" id="zip" autocomplete="postal-code" inputmode="numeric" placeholder="90272"></div>
         <div class="fg">
-          <label>What is the situation?</label>
+          <label for="proj">What is the situation?</label>
           <select name="project" id="proj">
             <option value="">Choose an option</option>
             <option>Ground-Up Rebuild (total loss)</option>
@@ -278,7 +278,7 @@ ${ldService}
             <option>Other</option>
           </select>
         </div>
-        <div class="fg"><label>Message</label><textarea name="message" placeholder="Tell us about the property, and where you are with your insurance claim if that's relevant..."></textarea></div>
+        <div class="fg"><label for="msg">Message</label><textarea name="message" id="msg" placeholder="Tell us about the property, and where you are with your insurance claim if that's relevant..."></textarea></div>
         <button type="submit" class="form-btn">Send Message</button>
       </form>
     </div>

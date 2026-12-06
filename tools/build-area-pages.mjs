@@ -780,14 +780,14 @@ const contactForm = city => `<div id="contact" class="area-sec area-sec-alt">
         <input type="hidden" name="subject" value="New Lead (${esc(city.name)}) - New Cali Construction Website">
         <input type="hidden" name="service_area" value="${esc(city.name)}">
         <div class="form-row">
-          <div class="fg"><label>First Name</label><input type="text" name="first_name" id="fn" placeholder="John" required></div>
-          <div class="fg"><label>Last Name</label><input type="text" name="last_name" placeholder="Smith"></div>
+          <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
+          <div class="fg"><label for="ln">Last Name</label><input type="text" name="last_name" id="ln" autocomplete="family-name" placeholder="Smith"></div>
         </div>
-        <div class="fg"><label>Email</label><input type="email" name="email" id="em" placeholder="john@email.com" required></div>
-        <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(310) 555-0000"></div>
-        <div class="fg"><label>Project ZIP Code</label><input type="text" name="zip" inputmode="numeric" placeholder="90232"></div>
+        <div class="fg"><label for="em">Email</label><input type="email" name="email" id="em" autocomplete="email" placeholder="john@email.com" required></div>
+        <div class="fg"><label for="ph">Phone</label><input type="tel" name="phone" id="ph" autocomplete="tel" placeholder="(310) 555-0000"></div>
+        <div class="fg"><label for="zip">Project ZIP Code</label><input type="text" name="zip" id="zip" autocomplete="postal-code" inputmode="numeric" placeholder="90232"></div>
         <div class="fg">
-          <label>What project are you interested in?</label>
+          <label for="proj">What project are you interested in?</label>
           <select name="project" id="proj">
             <option value="">Choose an option</option>
 ${(city.extraFormOptions || []).map(o => `            <option>${esc(o)}</option>`).join('\n')}${city.extraFormOptions ? '\n' : ''}            <option>Kitchen Remodeling</option>
@@ -797,7 +797,7 @@ ${(city.extraFormOptions || []).map(o => `            <option>${esc(o)}</option>
             <option>Other</option>
           </select>
         </div>
-        <div class="fg"><label>Message</label><textarea name="message" placeholder="Tell us about your ${esc(city.name)} project..."></textarea></div>
+        <div class="fg"><label for="msg">Message</label><textarea name="message" id="msg" placeholder="Tell us about your ${esc(city.name)} project..."></textarea></div>
         <button type="submit" class="form-btn">Send Message</button>
       </form>
     </div>

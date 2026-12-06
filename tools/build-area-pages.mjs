@@ -598,7 +598,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="/js/site-events.js"></script>
 <!-- EmailJS SDK -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>emailjs.init('XaRbQXuY4FSpEz0aE');</script>
+<script>if(window.emailjs)emailjs.init('XaRbQXuY4FSpEz0aE');</script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   function send(evt, label) {

@@ -289,7 +289,7 @@ ${ldService}
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Want a faster response?</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <a href="tel:8002161005" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:var(--green);color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">📞 (800) 216-1005</a>
-        <a href="https://wa.me/17149289011" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#25D366;color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">💬 WhatsApp Us</a>
+        <a href="https://wa.me/17149289011" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#25D366;color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">💬 WhatsApp Us</a>
       </div>
     </div>
   </div>

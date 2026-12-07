@@ -967,7 +967,9 @@ nav, section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
   border-radius: 10px;
   max-width: 500px;
   width: 100%;
-  overflow: hidden;
+  max-height: calc(100vh - 40px);
+  overflow-x: hidden;
+  overflow-y: auto;
   box-shadow: 0 20px 60px rgba(0,0,0,.3);
   animation: popIn .3s ease;
 }
@@ -2112,11 +2114,11 @@ document.addEventListener('click', function(e){
 </script>
 
 <!-- LIGHTBOX -->
-<div id="ccLightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
-  <button onclick="closeLB()" style="position:absolute;top:24px;right:28px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer;line-height:1;">&#215;</button>
-  <button onclick="lbNav(-1)" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8592;</button>
+<div id="ccLightbox" role="dialog" aria-modal="true" aria-label="Crew photo gallery" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
+  <button onclick="closeLB()" aria-label="Close gallery" style="position:absolute;top:24px;right:28px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer;line-height:1;">&#215;</button>
+  <button onclick="lbNav(-1)" aria-label="Previous photo" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8592;</button>
   <img id="ccLbImg" src="" alt="" style="max-width:90vw;max-height:85vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,.8);display:block;">
-  <button onclick="lbNav(1)" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8594;</button>
+  <button onclick="lbNav(1)" aria-label="Next photo" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8594;</button>
   <div id="ccLbCount" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:13px;letter-spacing:.1em;font-family:Georgia,serif;"></div>
 </div>
 
@@ -2235,7 +2237,9 @@ document.addEventListener('click', function(e){
     updateLB();
   };
   function updateLB(){
-    document.getElementById('ccLbImg').src=allImgs[lbIdx];
+    var lbImg=document.getElementById('ccLbImg');
+    lbImg.src=allImgs[lbIdx];
+    lbImg.alt='New Cali Construction crew '+(lbIdx+1);
     document.getElementById('ccLbCount').textContent=(lbIdx+1)+' / '+allImgs.length;
   }
   function lbKey(e){
@@ -2622,9 +2626,9 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <!-- Exit Intent Popup -->
-<div class="exit-overlay" id="exitPopup">
+<div class="exit-overlay" id="exitPopup" role="dialog" aria-modal="true" aria-label="Free estimate offer">
   <div class="exit-box" style="position:relative;">
-    <span class="exit-close" onclick="closeExit()">×</span>
+    <span class="exit-close" role="button" tabindex="0" aria-label="Close" onclick="closeExit()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeExit();}">×</span>
     <div class="exit-top">
       <div style="font-size:36px;margin-bottom:12px;">🏠</div>
       <h2>Before You Go...</h2>
@@ -2640,7 +2644,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <input type="tel" name="phone" autocomplete="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)">
         <button type="submit" class="exit-submit">Yes, Send Me a Free Estimate →</button>
       </form>
-      <span class="exit-skip" onclick="closeExit()">No thanks, I'll pass on a free estimate</span>
+      <span class="exit-skip" role="button" tabindex="0" onclick="closeExit()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeExit();}">No thanks, I'll pass on a free estimate</span>
     </div>
   </div>
 </div>
@@ -2676,8 +2680,11 @@ document.addEventListener('mouseleave', function(e) {
 });
 function closeExit() {
   document.getElementById('exitPopup').classList.remove('show');
-  sessionStorage.setItem('exitClosed','1');
+  try { sessionStorage.setItem('exitClosed','1'); } catch (err) { /* storage blocked: the popup still closes */ }
 }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && document.getElementById('exitPopup').classList.contains('show')) closeExit();
+});
 async function submitExit(e) {
   e.preventDefault();
   var btn = e.target.querySelector('button');

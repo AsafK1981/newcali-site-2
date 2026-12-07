@@ -1017,7 +1017,7 @@ ${city.intro.map(p => `        <p class="area-lead">${esc(p)}</p>`).join('\n')}
       <div class="area-intro-img">
         <img src="${city.introImg}" width="1200" height="800" alt="Remodeling work by New Cali Construction" loading="lazy">
         <div class="area-hoods">
-          <h4>Where we work in ${esc(city.name)}</h4>
+          <h3>Where we work in ${esc(city.name)}</h3>
           <p>${esc(city.hoods)}</p>
         </div>
       </div>

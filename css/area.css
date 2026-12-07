@@ -76,7 +76,7 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 .area-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
 .area-intro-img img{width:100%;height:330px;object-fit:cover;border-radius:8px;display:block}
 .area-hoods{margin-top:22px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:6px;padding:18px 20px}
-.area-hoods h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dk);font-weight:700;margin-bottom:10px}
+.area-hoods h3,.area-hoods h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dk);font-weight:700;margin-bottom:10px}
 .area-hoods p{font-size:13.5px;color:var(--muted);line-height:1.7}
 
 /* SERVICE CARDS */

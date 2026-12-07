@@ -1038,12 +1038,20 @@ async function submitForm(e) {
 </script>
 <script>
 function openLightbox(src) { document.getElementById('lightbox-img').src=src; document.getElementById('lightbox').classList.add('open'); }
-function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+var lbReturn=null;
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); if(lbReturn){ lbReturn.focus(); lbReturn=null; } }
 document.addEventListener('keydown', function(e) { if(e.key==='Escape') closeLightbox(); });
+/* Gallery photos: reachable and operable from the keyboard, and the enlarged photo keeps its description */
+Array.prototype.forEach.call(document.querySelectorAll('img[onclick^="openLightbox"]'), function(img) {
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.addEventListener('click', function() { lbReturn = img; document.getElementById('lightbox-img').alt = img.alt || 'Project photo'; });
+  img.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } });
+});
 </script>
 <!-- Lightbox -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <span class="lightbox-close" onclick="closeLightbox()">×</span>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged project photo" onclick="closeLightbox()">
+  <span class="lightbox-close" role="button" aria-label="Close" onclick="closeLightbox()">×</span>
   <img id="lightbox-img" src="" alt="Project photo">
 </div>
 <!-- Accessibility Widget -->

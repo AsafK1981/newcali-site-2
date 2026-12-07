@@ -652,7 +652,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="tel:8002161005" class="nav-phone">(800) 216-1005</a>
     <a href="#contact" class="btn-nav">Free Estimate</a>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -669,12 +669,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('mobileMenu').classList.toggle('open');
+  var open=document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded',open?'true':'false');
 }
 function closeMenu(){
   document.getElementById('hamburger').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded','false');
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 // Close menu when clicking outside
 document.addEventListener('click', function(e){
   var menu = document.getElementById('mobileMenu');

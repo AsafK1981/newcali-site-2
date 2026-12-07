@@ -154,6 +154,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -219,7 +220,7 @@ document.addEventListener('click', function(e){
     <nav class="area-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> &rsaquo; <a href="/areas/">Service Areas</a> &rsaquo; <span>{{CITY}}</span>
     </nav>
-    <h1>{{H1}}</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">{{H1}}</h1>
     <p>{{HERO_SUB}}</p>
     <div class="area-hero-btns">
       <a href="#contact" class="btn-green">Get a Free Estimate &rarr;</a>

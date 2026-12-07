@@ -119,6 +119,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
 <script src="/js/lead-attribution.js" defer></script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -181,7 +182,7 @@ document.addEventListener('click', function(e){
 
 <div class="page-wrap">
 
-  <h1>Privacy Policy</h1>
+  <h1 id="main-content" style="scroll-margin-top:96px">Privacy Policy</h1>
   <p class="last-updated">Last updated: September 15, 2026</p>
 
   <p>New Cali Construction Inc. ("we," "us," or "our") operates the website <strong>newcaliconstruction.com</strong> (the "Site"). This Privacy Policy explains what information we collect, how we use it, and your rights regarding that information.</p>

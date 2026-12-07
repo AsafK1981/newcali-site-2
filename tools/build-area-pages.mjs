@@ -982,6 +982,7 @@ ${schemaFaq}
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -993,7 +994,7 @@ ${NAV}
     <nav class="area-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> › <a href="/areas/">Service Areas</a> › <span>${esc(city.name)}</span>
     </nav>
-    <h1>${esc(city.h1 || `Remodeling Contractor in ${city.name}`)}</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">${esc(city.h1 || `Remodeling Contractor in ${city.name}`)}</h1>
     <p>${esc(city.heroSub)}</p>
     <div class="area-hero-btns">
       <a href="#contact" class="btn-green">Get a Free Estimate →</a>
@@ -1230,6 +1231,7 @@ ${schema}
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1241,7 +1243,7 @@ ${NAV}
     <nav class="area-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> › <span>Service Areas</span>
     </nav>
-    <h1>Where We Build</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">Where We Build</h1>
     <p>We are based in Culver City and work across the Westside and South Bay. Every neighborhood below has its own permitting authority, its own housing stock and its own surprises - so each one has its own page.</p>
     <div class="area-hero-btns">
       <a href="#areas" class="btn-green">Find your area →</a>

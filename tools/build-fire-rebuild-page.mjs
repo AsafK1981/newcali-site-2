@@ -112,7 +112,7 @@ const body = `<section class="svc-hero" style="background-image:url('images/home
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back to Home
     </a>
-    <h1>Fire Rebuild &amp; Smoke Damage Restoration</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">Fire Rebuild &amp; Smoke Damage Restoration</h1>
     <p>Rebuilding what burned, and repairing what didn't. One licensed design-build contractor from insurance scope to final inspection.</p>
     <a href="#contact" class="btn-green" style="font-size:14px;padding:14px 32px;">Talk to Us About Your Property →</a>
   </div>

@@ -1304,7 +1304,7 @@ async function submitForm(e) {
     var f=[];
     if(document.getElementById('a11y-contrast').checked)f.push('contrast(1.6)');
     if(document.getElementById('a11y-gray').checked)f.push('grayscale(100%)');
-    document.body.style.filter=f.join(' ');
+    document.documentElement.style.filter=f.join(' ');
   };
   window.a11yLinks=function(el){
     var s=document.getElementById('a11y-links-style');

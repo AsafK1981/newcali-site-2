@@ -87,7 +87,7 @@ const CITIES = [
     services: {
       kitchen: 'Condo and townhome kitchens reworked within the building’s existing plumbing risers - new cabinetry, stone, appliances and lighting.',
       bathroom: 'Primary and guest baths in stacked buildings, waterproofed and inspected properly so the unit below never becomes your problem.',
-      adu: 'ADUs are rarely possible on association-governed lots. We will tell you straight whether yours qualifies before you spend anything on plans.',
+      adu: 'ADUs are rarely possible on association-governed lots. We will tell you straight whether yours qualifies before you invest anything in plans.',
       home: 'Full interior remodels of Playa Vista townhomes - flooring, millwork, bathrooms and kitchen as one coordinated, HOA-approved scope.'
     },
     faqs: [
@@ -167,7 +167,7 @@ const CITIES = [
     services: {
       kitchen: 'Condo kitchens rebuilt within the building’s existing risers, with hardware and finishes chosen to survive a waterfront unit.',
       bathroom: 'Full waterproofing, correctly sized ventilation and corrosion-resistant fixtures - the three things that decide how a marina bathroom ages.',
-      adu: 'ADUs rarely apply on leasehold or association parcels here. We will confirm your situation honestly before you spend on plans.',
+      adu: 'ADUs rarely apply on leasehold or association parcels here. We will confirm your situation honestly before you invest in plans.',
       home: 'Whole-unit townhome and condo renovations coordinated with building management from first submittal to final walkthrough.'
     },
     faqs: [

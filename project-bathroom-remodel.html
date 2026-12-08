@@ -389,6 +389,8 @@ nav, section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
 .lightbox-close { position:absolute; top:20px; right:28px; color:white; font-size:36px; cursor:pointer; line-height:1; }
 .back-to-portfolio { display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.75); text-decoration:none; font-size:13px; margin-bottom:20px; }
 .back-to-portfolio:hover { color:white; }
+.back-to-portfolio{position:relative}
+.back-to-portfolio::after{content:'';position:absolute;left:0;right:0;top:-11px;bottom:-11px}
 @media(max-width:760px) { .proj-gallery { grid-template-columns:1fr; } .proj-gallery img:first-child { height:280px; } .proj-gallery img { height:220px; } .proj-content { padding:48px 20px; } }
 </style>
 <script type="application/ld+json">

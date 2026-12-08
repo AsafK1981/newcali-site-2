@@ -702,7 +702,7 @@ ${CITIES.slice(0, 5).map(c => `      <a href="/areas/${c.slug}/">${c.name}</a>`)
   <div class="foot-bot">
     <span>© 2026 New Cali Construction Inc. All Rights Reserved.</span>
     <span>Garage Conversions · Kitchen Remodeling · Room Additions · Bathroom Renovation</span>
-    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.42);text-decoration:none">Privacy Policy</a>
+    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.84);text-decoration:none">Privacy Policy</a>
   </div>
 </footer>`;
 

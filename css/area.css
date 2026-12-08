@@ -107,7 +107,7 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 /* LOCAL NOTES */
 .area-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .area-note{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:26px 24px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.area-note-n{font-family:'Merriweather',serif;font-size:13px;font-weight:700;color:var(--green);opacity:.55;letter-spacing:.1em;margin-bottom:12px;display:block}
+.area-note-n{font-family:'Merriweather',serif;font-size:13px;font-weight:700;color:var(--green);letter-spacing:.1em;margin-bottom:12px;display:block}
 .area-note h3{font-family:'Merriweather',serif;font-size:16.5px;font-weight:700;color:var(--green-dk);margin-bottom:10px;line-height:1.35}
 .area-note p{font-size:13.5px;color:var(--muted);line-height:1.75}
 
@@ -177,12 +177,12 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 26px}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
 .foot-brand h3{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:white;margin-bottom:4px}
-.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:10px}
-.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.52)}
-.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;font-weight:600}
-.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.62);text-decoration:none;margin-bottom:9px;transition:color .2s}
+.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.74);display:block;margin-bottom:10px}
+.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.78)}
+.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:14px;font-weight:600}
+.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.84);text-decoration:none;margin-bottom:9px;transition:color .2s}
 .foot-col a:hover{color:#a0d8a8}
-.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.32)}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.74)}
 
 /* FLOATING WHATSAPP */
 .wa-wrap{position:fixed;bottom:28px;right:28px;z-index:999;display:flex;align-items:center;gap:10px}

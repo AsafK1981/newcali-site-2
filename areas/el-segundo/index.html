@@ -539,6 +539,7 @@ async function submitForm(e) {
     if (json.success) {
       document.getElementById('cform').style.display = 'none';
       document.getElementById('formOk').style.display = 'block';
+      try { var okBox = document.getElementById('formOk'); okBox.setAttribute('role','status'); okBox.setAttribute('tabindex','-1'); okBox.style.outline = 'none'; okBox.focus(); } catch (err) { /* Focus is a nicety; never block the confirmation. */ }
       try {
         if (typeof gtag === 'function') {
           gtag('event', 'form_submit_success', {'event_category':'conversion','event_label':'contact_form_el-segundo'});

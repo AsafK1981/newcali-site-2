@@ -183,6 +183,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .cdet-txt a:hover{color:var(--green)}
 .social-row{display:flex;gap:10px;margin-top:20px;align-items:center}
 .social-row a{border:none;outline:none}
+.social-row a:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 .soc-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s,opacity .2s}
 .soc-btn:hover{transform:scale(1.1);opacity:.9}
 .soc-btn-fb{background:#1877F2}
@@ -193,7 +194,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}
 .fg label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .fg input,.fg select,.fg textarea{border:1.5px solid var(--border);background:white;color:var(--text);padding:10px 13px;font-family:'Inter',sans-serif;font-size:14px;border-radius:4px;outline:none;transition:border-color .2s;-webkit-appearance:none}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(58,125,68,.25)}
 .fg textarea{min-height:100px;resize:vertical}
 .fg select{cursor:pointer}
 .form-btn{width:100%;background:var(--green);color:white;padding:13px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;transition:background .2s;margin-top:4px}

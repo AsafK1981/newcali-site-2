@@ -2133,7 +2133,8 @@ document.addEventListener('click', function(e){
 .cc-inner{display:flex;gap:14px;width:max-content;}
 .cc-track-r1 .cc-inner{animation:ccScroll1 55s linear infinite;}
 .cc-track-r2 .cc-inner{animation:ccScroll2 65s linear infinite;}
-.cc-track-r1:hover .cc-inner,.cc-track-r2:hover .cc-inner{animation-play-state:paused;}
+.cc-track-r1:hover .cc-inner,.cc-track-r2:hover .cc-inner,.cc-track:focus-within .cc-inner{animation-play-state:paused;}
+.cc-card:focus-visible{outline:3px solid #7dd98a;outline-offset:3px;z-index:10;}
 @keyframes ccScroll1{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes ccScroll2{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
 .cc-card{
@@ -2188,6 +2189,7 @@ document.addEventListener('click', function(e){
     "images/home/gallery-19.jpg",
     "images/home/gallery-20.jpg"];
   var lbIdx=0;
+  var lbOpener=null;
 
   function buildRow(containerId,imgs){
     var el=document.getElementById(containerId);
@@ -2213,8 +2215,21 @@ document.addEventListener('click', function(e){
 
       card.addEventListener('click',function(){
         lbIdx=parseInt(this.getAttribute('data-idx'));
+        lbOpener=this;
         openLB();
       });
+      /* Keyboard: the first copy of each photo is a button; the looped
+         duplicate is hidden from the tab order and from screen readers. */
+      if(i<imgs.length){
+        card.setAttribute('role','button');
+        card.setAttribute('tabindex','0');
+        card.setAttribute('aria-label','Open crew photo '+(realIdx+1));
+        card.addEventListener('keydown',function(e){
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}
+        });
+      }else{
+        card.setAttribute('aria-hidden','true');
+      }
 
       el.appendChild(card);
     });
@@ -2233,10 +2248,13 @@ document.addEventListener('click', function(e){
     lb.style.display='flex';
     updateLB();
     document.addEventListener('keydown',lbKey);
+    var x=lb.querySelector('button'); if(x&&lbOpener) x.focus();
   };
   window.closeLB=function(){
     document.getElementById('ccLightbox').style.display='none';
     document.removeEventListener('keydown',lbKey);
+    if(lbOpener&&document.contains(lbOpener)){lbOpener.focus();}
+    lbOpener=null;
   };
   window.lbNav=function(dir){
     lbIdx=(lbIdx+dir+allImgs.length)%allImgs.length;

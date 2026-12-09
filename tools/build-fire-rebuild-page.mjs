@@ -17,7 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.newcaliconstruction.com';
 const SRC = readFileSync(join(ROOT, 'kitchen.html'), 'utf8');
 
-const TITLE = 'Fire Rebuild & Smoke Damage Restoration Los Angeles | New Cali Construction';
+const TITLE = 'LA Fire Rebuild & Smoke Restoration | New Cali Construction';
 const DESC = 'Ground-up fire rebuilds and smoke, soot and heat damage renovation across LA and the Westside. Insurance scope review, permits, design-build. Lic #1008892.';
 const URL = `${SITE}/fire-rebuild.html`;
 const OGIMG = `${SITE}/images/home-remodel/home-remodel-1.jpg`;

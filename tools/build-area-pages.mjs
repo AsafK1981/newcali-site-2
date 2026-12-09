@@ -222,7 +222,7 @@ const CITIES = [
   {
     slug: 'pacific-palisades',
     name: 'Pacific Palisades',
-    title: 'Pacific Palisades Rebuild & Remodeling Contractor | New Cali Construction',
+    title: 'Pacific Palisades Rebuild & Remodeling | New Cali Construction',
     desc: 'Pacific Palisades contractor after the January 2025 fire - ground-up rebuilds, smoke and heat damage renovation, ADUs and remodeling. Design-build, Lic #1008892.',
     h1: 'Rebuild & Remodeling Contractor in Pacific Palisades',
     introH2: 'What building in Pacific Palisades <em>actually involves now</em>',
@@ -293,7 +293,7 @@ const CITIES = [
   {
     slug: 'westchester',
     name: 'Westchester',
-    title: 'Remodeling Contractor in Westchester, Los Angeles | New Cali Construction',
+    title: 'Remodeling Contractor in Westchester, LA | New Cali Construction',
     desc: 'Westchester remodeling contractor - Kentwood and Osage tract homes, ADUs and additions. LAX soundproofing handled correctly. Free estimate. Lic #1008892.',
     heroSub: 'Post-war Kentwood and Osage tract homes - the best ADU lots on the Westside, and a soundproofing package you should not tear out by accident.',
     heroImg: '/images/adu/adu-2.jpg',
@@ -535,7 +535,7 @@ const CITIES = [
   {
     slug: 'mid-city',
     name: 'Mid City',
-    title: 'Remodeling Contractor in Mid City, Los Angeles | New Cali Construction',
+    title: 'Remodeling Contractor in Mid City, LA | New Cali Construction',
     desc: 'Mid City LA remodeling contractor - 1920s Spanish and Craftsman homes, HPOZ-adjacent blocks, full renovations. Free estimate. Lic #1008892.',
     heroSub: '1920s Spanish and Craftsman homes with details worth saving - and older systems that need replacing behind them.',
     heroImg: '/images/bathroom/bathroom-4.jpg',

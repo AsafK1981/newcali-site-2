@@ -1077,7 +1077,7 @@ in Culver City</h1>
     <div class="cform-box" id="cform" style="background:white;">
       <form id="contactForm" onsubmit="submitForm(event)">
         <input type="hidden" name="access_key" value="3f2d97e0-cedd-4b40-9bfc-72cab8332e94">
-        <input type="hidden" name="to" value="Info@NewCaliConstruction.com">
+        <input type="hidden" name="to" value="">
         <input type="hidden" name="subject" value="New Lead - New Cali Construction Website">
         <div class="form-row">
           <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
@@ -1263,6 +1263,14 @@ async function submitForm(e) {
     if(!s){s=document.createElement('style');s.id='a11y-links-style';document.head.appendChild(s);}
     s.textContent=el.checked?'a{text-decoration:underline!important;}':'';
   };
+})();
+</script>
+<script>
+/* The office address is assembled here so it never sits in the page source. */
+(function(){
+  var a=['Info','NewCaliConstruction.com'].join('@');
+  document.querySelectorAll('input[type="hidden"][name="to"]').forEach(function(i){i.value=a;});
+  document.querySelectorAll('a[data-eml]').forEach(function(l){l.href='mailto:'+a;l.textContent=a;});
 })();
 </script>
 </body>

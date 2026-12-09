@@ -243,7 +243,7 @@ document.addEventListener('click', function(e){
   <h2>10. New Cali Construction, Inc. Messaging Terms and Conditions</h2>
   <p>1. The messaging program consists of customer care and conversational messages from New Cali Construction, Inc., including responses to customer inquiries, scheduling and confirming estimates and appointments, and project status updates.</p>
   <p>2. You can cancel the SMS service at any time. Just text 'STOP' to the phone number from which you received messages. After you send the SMS message 'STOP' to us, we will send you an SMS message to confirm that you have been unsubscribed. After this, you will no longer receive SMS messages from us. If you want to join again, just sign up as you did the first time and we will start sending SMS messages to you again.</p>
-  <p>3. If you are experiencing issues with the messaging program you can reply with the keyword HELP for more assistance, or you can get help directly at <a href="mailto:info@newcaliconstruction.com">info@newcaliconstruction.com</a>.</p>
+  <p>3. If you are experiencing issues with the messaging program you can reply with the keyword HELP for more assistance, or you can get help directly at <a data-eml href="/#contact">our contact page</a>.</p>
   <p>4. Carriers are not liable for delayed or undelivered messages.</p>
   <p>5. As always, message and data rates may apply for any messages sent to you from us and to us from you. Message frequency will vary based on communication needs. If you have any questions about your text plan or data plan, it is best to contact your wireless provider.</p>
   <p>6. If you have any questions regarding privacy, please read our privacy policy contained in the rest of this document/page.</p>
@@ -368,6 +368,14 @@ document.addEventListener('click', function(e){
     if(!s){s=document.createElement('style');s.id='a11y-links-style';document.head.appendChild(s);}
     s.textContent=el.checked?'a{text-decoration:underline!important;}':'';
   };
+})();
+</script>
+<script>
+/* The office address is assembled here so it never sits in the page source. */
+(function(){
+  var a=['Info','NewCaliConstruction.com'].join('@');
+  document.querySelectorAll('input[type="hidden"][name="to"]').forEach(function(i){i.value=a;});
+  document.querySelectorAll('a[data-eml]').forEach(function(l){l.href='mailto:'+a;l.textContent=a;});
 })();
 </script>
 </body>

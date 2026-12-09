@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Remodeling Contractor in Beverly Hills | New Cali Construction">
 <meta name="twitter:description" content="Beverly Hills remodeling contractor - kitchens, primary suites and whole-home renovations built to the city’s stricter permit and site rules. Lic #1008892.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/area.css">
 <!-- Google Tag Manager -->
@@ -221,6 +223,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="#contact" onclick="closeMenu()">Contact</a>
   <a href="tel:8002161005">(800) 216-1005</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
@@ -242,6 +245,7 @@ document.addEventListener('click', function(e){
 });
 </script>
 
+<link rel="preload" as="image" href="/images/kitchen/kitchen-4.jpg" fetchpriority="high">
 <section class="area-hero" style="background-image:url('/images/kitchen/kitchen-4.jpg')">
   <div class="area-hero-inner">
     <nav class="area-crumbs" aria-label="Breadcrumb">
@@ -515,6 +519,23 @@ document.addEventListener('click', function(e){
   </div>
 </div>
 <script>
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -546,11 +567,12 @@ async function submitForm(e) {
         }
       } catch (err) { /* Analytics must not interrupt the confirmation. */ }
       sendAutoresponder(data);
-    } else { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
-  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
+    } else { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
+  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
 }
 </script>
 
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">

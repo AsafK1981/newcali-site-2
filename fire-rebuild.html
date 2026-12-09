@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LA Fire Rebuild & Smoke Restoration | New Cali Construction">
 <meta name="twitter:description" content="Ground-up fire rebuilds and smoke, soot and heat damage renovation across LA and the Westside. Insurance scope review, permits, design-build. Lic #1008892.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 
@@ -687,6 +689,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="tel:8002161005">(800) 216-1005</a>
   <a href="#contact" onclick="closeMenu()">Get Free Estimate</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
@@ -746,7 +749,7 @@ document.addEventListener('click', function(e){
   <div class="svc-gallery">
     <h2>We Build Structure, Not Just Finishes</h2>
     <div class="svc-gallery-grid">
-      <img width="1600" height="1200" src="images/home-remodel/home-remodel-8.jpg" alt="Structural framing on a New Cali Construction build">
+      <img fetchpriority="high" width="1600" height="1200" src="images/home-remodel/home-remodel-8.jpg" alt="Structural framing on a New Cali Construction build">
 <img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-10.jpg" alt="Framing and structural work by New Cali Construction">
 <img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-6.jpg" alt="Interior construction in progress by New Cali Construction">
 <img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-1.jpg" alt="Completed home by New Cali Construction">
@@ -946,6 +949,7 @@ document.addEventListener('click', function(e){
 
 </div>
 
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">
@@ -984,6 +988,23 @@ document.addEventListener('click', function(e){
   </a>
 </div>
 <script>
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -1015,8 +1036,8 @@ async function submitForm(e) {
         }
       } catch (err) { /* Analytics must not interrupt the confirmation. */ }
       sendAutoresponder(data);
-    } else { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
-  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
+    } else { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
+  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
 }
 </script>
 <!-- Accessibility Widget -->

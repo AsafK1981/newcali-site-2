@@ -320,7 +320,8 @@ out = out.replace(ldBlocks[0][0], `<script type="application/ld+json">\n${ldBrea
 out = out.replace(ldBlocks[2][0], `<script type="application/ld+json">\n${ldFaq}\n</script>`);
 
 // 3. body: hero through end of .svc-content
-out = replaceBetween(out, '<section class="svc-hero">', '<footer>', body, 'body');
+// the end marker is the closing </main> that wraps the page content in kitchen.html
+out = replaceBetween(out, '<section class="svc-hero">', '</main>', body + '\n', 'body');
 
 // 4. footer: ensure the new service link is present exactly once
 //    (kitchen.html already carries it site-wide; only add it if that ever changes)

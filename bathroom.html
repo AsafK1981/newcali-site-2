@@ -52,6 +52,8 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bathroom Remodeling Culver City | New Cali Construction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 
@@ -728,6 +730,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="tel:8002161005">(800) 216-1005</a>
   <a href="#contact" onclick="closeMenu()">Get Free Estimate</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
@@ -823,7 +826,7 @@ in Culver City</h1>
       <p style="max-width:760px;margin:16px auto 0;line-height:1.75;">Read about the guest bathroom work in our <a href="project-townhouse-kitchen.html">Culver City townhouse renovation</a> and the bathrooms rebuilt during a <a href="project-bathroom-remodel.html">Los Angeles whole-home renovation</a>. Each project page explains the broader scope of work.</p>
     </div>
     <div class="svc-gallery-grid">
-      <img width="1600" height="787" src="images/bathroom/bathroom-2.jpg" alt="Luxury master bathroom remodel">
+      <img fetchpriority="high" width="1600" height="787" src="images/bathroom/bathroom-2.jpg" alt="Luxury master bathroom remodel">
 <img width="1600" height="797" loading="lazy" src="images/bathroom/bathroom-3.jpg" alt="Custom double vanity bathroom">
 <img width="1600" height="788" loading="lazy" src="images/bathroom/bathroom-4.jpg" alt="Spa bathroom renovation">
 <img width="1600" height="798" loading="lazy" src="images/bathroom/bathroom-5.jpg" alt="Modern bathroom remodel">
@@ -1118,6 +1121,7 @@ in Culver City</h1>
 
 </div>
 
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">
@@ -1156,6 +1160,23 @@ in Culver City</h1>
   </a>
 </div>
 <script>
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -1187,8 +1208,8 @@ async function submitForm(e) {
         }
       } catch (err) { /* Analytics must not interrupt the confirmation. */ }
       sendAutoresponder(data);
-    } else { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
-  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
+    } else { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
+  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
 }
 </script>
 <!-- Accessibility Widget -->

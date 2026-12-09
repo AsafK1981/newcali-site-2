@@ -586,7 +586,9 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">`;
 
-const HEAD_TAIL = `<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+const HEAD_TAIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/area.css">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -649,6 +651,7 @@ const NAV = `<nav>
   <a href="#contact" onclick="closeMenu()">Contact</a>
   <a href="tel:8002161005">(800) 216-1005</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
@@ -677,7 +680,8 @@ const TRUST = `<div class="trust">
   <div class="trust-item">📄 <strong>Written Scope. Locked Price.</strong></div>
 </div>`;
 
-const footer = () => `<footer>
+const footer = () => `</main>
+<footer>
   <div class="foot-top">
     <div class="foot-brand">
       <h3>New Cali Construction</h3>
@@ -816,6 +820,23 @@ ${(city.extraFormOptions || []).map(o => `            <option>${esc(o)}</option>
   </div>
 </div>
 <script>
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -847,8 +868,8 @@ async function submitForm(e) {
         }
       } catch (err) { /* Analytics must not interrupt the confirmation. */ }
       sendAutoresponder(data);
-    } else { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
-  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
+    } else { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
+  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
 }
 </script>`;
 
@@ -989,6 +1010,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 ${NAV}
 
+<link rel="preload" as="image" href="${city.heroImg}" fetchpriority="high">
 <section class="area-hero" style="background-image:url('${city.heroImg}')">
   <div class="area-hero-inner">
     <nav class="area-crumbs" aria-label="Breadcrumb">
@@ -1182,7 +1204,7 @@ ${WA_AND_A11Y}
 function hubPage() {
   const url = `${SITE}/areas/`;
   const title = 'Service Areas | New Cali Construction - Westside Los Angeles';
-  const desc = 'New Cali Construction remodels homes across Culver City and the Westside of Los Angeles. Find the local page for your city: permits, housing stock, and what a remodel there involves.';
+  const desc = 'New Cali Construction remodels homes across Culver City and the Westside of LA. Find your city: permits, housing stock, and what a remodel there involves.';
 
   const schema = ld({
     '@context': 'https://schema.org',
@@ -1238,6 +1260,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 ${NAV}
 
+<link rel="preload" as="image" href="/images/home-remodel/home-remodel-1.jpg" fetchpriority="high">
 <section class="area-hero" style="background-image:url('/images/home-remodel/home-remodel-1.jpg')">
   <div class="area-hero-inner">
     <nav class="area-crumbs" aria-label="Breadcrumb">

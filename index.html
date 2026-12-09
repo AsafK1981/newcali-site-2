@@ -333,6 +333,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Culver City Remodeling Contractor | New Cali Construction</title>
 
+<link rel="preload" as="image" href="images/home/hero-kitchen.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -1172,6 +1175,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="tel:8002161005">(800) 216-1005</a>
   <a href="#contact" onclick="closeMenu()">Get Free Estimate</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
@@ -1569,7 +1573,7 @@ document.addEventListener('click', function(e){
       <div class="stat-n">500+</div>
       <div class="stat-l">Projects Delivered On Time</div>
     </div>
-    <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" rel="noopener" class="stat" aria-label="Read our 50+ five-star reviews on Yelp">
+    <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" rel="noopener" class="stat" aria-label="50+ Five-Star Yelp Reviews, read them on Yelp">
       <div class="stat-n">50+</div>
       <div class="stat-l">Five-Star Yelp Reviews &rarr;</div>
     </a>
@@ -2392,6 +2396,7 @@ document.addEventListener('click', function(e){
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">
@@ -2511,6 +2516,23 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 /* Form */
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -2549,12 +2571,12 @@ async function submitForm(e) {
     } else {
       btn.textContent = 'Send';
       btn.disabled = false;
-      alert('Something went wrong. Please try again or call us at (800) 216-1005.');
+      ncFormError(btn);
     }
   } catch(err) {
     btn.textContent = 'Send';
     btn.disabled = false;
-    alert('Something went wrong. Please try again or call us at (800) 216-1005.');
+    ncFormError(btn);
   }
 }
 </script>
@@ -2729,7 +2751,7 @@ async function submitExit(e) {
   } catch(err) {
     btn.textContent = 'Yes, Send Me a Free Estimate →';
     btn.disabled = false;
-    alert('Something went wrong and your request was not sent. Please try again or call us at (800) 216-1005.');
+    ncFormError(btn);
     return;
   }
   document.getElementById('exitPopup').innerHTML = '<div style="padding:48px;text-align:center;"><div style="font-size:44px;margin-bottom:12px">🎉</div><h3 style="font-family:Merriweather,serif;color:var(--green-dk);font-size:22px;margin-bottom:8px;">Thanks! We\'ll be in touch soon.</h3><p style="color:var(--muted);">Or call us now at <a href="tel:8002161005" style="color:var(--green);font-weight:600;">(800) 216-1005</a></p><button onclick="closeExit()" style="margin-top:20px;background:var(--green);color:white;border:none;padding:10px 24px;border-radius:4px;cursor:pointer;font-family:Inter,sans-serif;font-weight:600;">Close</button></div>';

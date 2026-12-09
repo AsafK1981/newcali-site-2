@@ -14,7 +14,7 @@ const read = rel => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const paths = [...read('sitemap.xml').matchAll(/<loc>https:\/\/www.newcaliconstruction.com([^<]*)<\/loc>/g)].map(m => m[1]);
 const fileFor = url => url.replace(/^\//, '') + (url.endsWith('/') ? 'index.html' : '');
 const forms = paths.flatMap(url => [...read(fileFor(url)).matchAll(/<form\b[^>]*onsubmit="(\w+)\(event\)"/g)].map(m => ({ url, handler: m[1] })));
-const EXPECTED = 28;
+const EXPECTED = 38;
 let count = 0;
 function passed(label) { count++; console.log('PASS ' + label); }
 const server = http.createServer((req, res) => {
@@ -34,7 +34,7 @@ const server = http.createServer((req, res) => {
   try {
     assert.equal(forms.length, EXPECTED);
     for (const url of paths) assert.equal((read(fileFor(url)).match(/src="\/js\/lead-attribution.js"/g) || []).length, 1, url);
-    passed('all 38 canonical pages load one helper; 28 submit handlers inventoried');
+    passed('all 38 canonical pages load one helper; 38 submit handlers inventoried');
 
     async function pageAt(url, options = {}) {
       const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -109,7 +109,7 @@ const server = http.createServer((req, res) => {
         await context.close();
       }
     }
-    passed('all 28 actual handlers preserve provider fields, add attribution, confirm once, and send autoresponder even when GA throws');
+    passed('all 38 actual handlers preserve provider fields, add attribution, confirm once, and send autoresponder even when GA throws');
 
     for (const transport of ['reject', 'throw']) {
       for (const form of forms) {
@@ -123,7 +123,7 @@ const server = http.createServer((req, res) => {
         await context.close();
       }
     }
-    passed('all 28 forms handle provider rejection and network failure without conversions; retry succeeds');
+    passed('all 38 forms handle provider rejection and network failure without conversions; retry succeeds');
 
     for (const options of [{ storage: 'throw', analytics: 'missing' }, { storage: 'missing' }, { tampered: '{broken' }, { missingHelper: true }]) {
       const { page, context } = await pageAt('/', options);

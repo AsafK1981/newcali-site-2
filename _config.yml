@@ -1,0 +1,6 @@
+# GitHub Pages build settings.
+# Keeps internal working files out of the published website. They stay in the
+# repository for the tools that read them; they are just not copied to the site.
+exclude:
+  - CLAUDE.md
+  - Docs

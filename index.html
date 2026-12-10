@@ -333,11 +333,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Culver City Remodeling Contractor | New Cali Construction</title>
 
+<link rel="preload" as="image" href="images/home/hero-kitchen.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --green:#2ecc71;--green-dk:#2c5f33;--green-lt:#4e9a5a;
+  --green:#3a7d44;--green-dk:#2c5f33;--green-lt:#4e9a5a;
   --green-pale:#eef6f0;--white:#ffffff;--off:#f8f7f4;
   --text:#222;--muted:#666;--border:#e0e0e0;
 }
@@ -350,7 +353,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-logo-img{height:72px;width:auto;display:block}
 .nav-logo-text{display:flex;flex-direction:column}
 .nav-logo-name{font-family:'Merriweather',serif;font-size:16px;font-weight:700;color:var(--green-dk);line-height:1.2}
-.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.nav-logo-sub{font-size:11px;color:var(--muted);letter-spacing:.08em}
 .nav-links{display:flex;align-items:center;gap:24px;list-style:none}
 .nav-links a{color:var(--text);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
 .nav-links a:hover{color:var(--green)}
@@ -359,7 +362,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-phone:hover{color:var(--green)}
 .btn-nav{background:var(--green);color:white;padding:9px 20px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;white-space:nowrap}
 .btn-nav:hover{background:var(--green-dk)}
-.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px}
+.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px;position:relative}
+.hamburger::after{content:'';position:absolute;inset:-13px -9px}
 .hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
@@ -462,6 +466,8 @@ a.stat:hover .stat-l{color:var(--green-dk)}
 .svc-body p{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:12px}
 .svc-lnk{font-size:12px;color:var(--green);text-decoration:none;font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px;transition:gap .2s}
 .svc-lnk:hover{gap:8px}
+.svc-lnk{position:relative}
+.svc-lnk::after{content:'';position:absolute;left:0;right:0;top:-11px;bottom:-11px}
 /* Featured service band (Fire Rebuild) */
 .svc-feature{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0;background:var(--green-pale);border:1px solid rgba(58,125,68,.22);border-left:4px solid var(--green);border-radius:6px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:box-shadow .3s,transform .3s}
 .svc-feature:hover{box-shadow:0 16px 40px rgba(0,0,0,.16);transform:translateY(-4px)}
@@ -469,7 +475,7 @@ a.stat:hover .stat-l{color:var(--green-dk)}
 .svc-feature-img img{width:100%;height:100%;min-height:230px;object-fit:cover;display:block;transition:transform .4s}
 .svc-feature:hover .svc-feature-img img{transform:scale(1.06)}
 .svc-feature-body{padding:30px 34px;display:flex;flex-direction:column;justify-content:center}
-.svc-feature-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:var(--green-dk);color:#fff;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:100px;margin-bottom:12px}
+.svc-feature-tag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;background:var(--green-dk);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 11px;border-radius:100px;margin-bottom:12px}
 .svc-feature-body h3{font-family:'Merriweather',serif;font-size:22px;font-weight:700;color:var(--green-dk);margin-bottom:10px;line-height:1.3}
 .svc-feature-body p{font-size:14px;color:#3d4a3f;line-height:1.75;margin-bottom:16px}
 
@@ -602,7 +608,7 @@ a.stat:hover .stat-l{color:var(--green-dk)}
 .areas-in{max-width:1100px;margin:0 auto;display:flex;gap:32px;align-items:center;flex-wrap:wrap}
 .areas-lbl{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--green-dk);font-weight:700;white-space:nowrap}
 .areas-tags{display:flex;flex-wrap:wrap;gap:8px}
-.area-tag{background:white;border:1px solid rgba(58,125,68,.22);padding:5px 13px;border-radius:100px;font-size:12px;color:var(--muted);transition:all .2s;cursor:default}
+.area-tag{background:white;border:1px solid rgba(58,125,68,.22);padding:10px 14px;line-height:1.3;border-radius:100px;font-size:12px;color:var(--muted);transition:all .2s;cursor:default}
 .area-tag:hover{border-color:var(--green);color:var(--green)}
 a.area-tag{text-decoration:none;cursor:pointer;color:var(--green-dk);font-weight:500}
 a.area-tag:hover{background:var(--green);border-color:var(--green);color:white}
@@ -617,11 +623,12 @@ a.area-tag:hover{background:var(--green);border-color:var(--green);color:white}
 .cdets{display:flex;flex-direction:column;gap:14px}
 .cdet{display:flex;align-items:flex-start;gap:12px}
 .cdet-ico{width:44px;height:44px;border-radius:12px;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(58,125,68,.35)}
-.cdet-txt span{display:block;font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.cdet-txt span{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .cdet-txt a,.cdet-txt p{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:color .2s}
 .cdet-txt a:hover{color:var(--green)}
 .social-row{display:flex;gap:10px;margin-top:20px;align-items:center}
 .social-row a{border:none;outline:none}
+.social-row a:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
 .soc-btn{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .2s,opacity .2s}
 .soc-btn:hover{transform:scale(1.1);opacity:.9}
 .soc-btn-fb{background:#1877F2}
@@ -632,7 +639,7 @@ a.area-tag:hover{background:var(--green);border-color:var(--green);color:white}
 .fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
 .fg label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .fg input,.fg select,.fg textarea{border:1.5px solid var(--border);background:white;color:var(--text);padding:10px 13px;font-family:'Inter',sans-serif;font-size:14px;border-radius:4px;outline:none;transition:border-color .2s;-webkit-appearance:none}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(58,125,68,.25)}
 .fg textarea{min-height:100px;resize:vertical}
 .fg select{cursor:pointer}
 .form-btn{width:100%;background:var(--green);color:white;padding:13px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;transition:background .2s;margin-top:4px}
@@ -642,15 +649,17 @@ a.area-tag:hover{background:var(--green);border-color:var(--green);color:white}
 .form-ok p{color:var(--muted);font-size:14px}
 
 /* FOOTER */
-footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 26px}
+footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 104px}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
 .foot-brand h3{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:white;margin-bottom:4px}
-.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:10px}
-.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.52)}
-.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;font-weight:600}
-.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.62);text-decoration:none;margin-bottom:9px;transition:color .2s}
+.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.74);display:block;margin-bottom:10px}
+.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.78)}
+.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:14px;font-weight:600}
+.foot-col a{display:block;font-size:13px;line-height:1.55;color:rgba(255,255,255,.84);text-decoration:none;padding:8px 0;margin-bottom:0;transition:color .2s}
 .foot-col a:hover{color:#a0d8a8}
-.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.32)}
+.foot-bot a{display:inline-block;padding:10px 8px;line-height:1.4}
+.foot-bot{align-items:center}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.74)}
 
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
 
@@ -661,7 +670,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .hamburger{display:flex}
   .mobile-menu{top:64px}
   .nav-logo-name{font-size:14px}
-  .nav-logo-sub{font-size:9px}
+  .nav-logo-sub{font-size:11px}
   .nav-logo-img{height:48px}
   .nav-phone{font-size:12px}
   .btn-nav{padding:8px 14px;font-size:11px}
@@ -743,7 +752,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .contact-in{grid-template-columns:1fr;gap:28px}
   .contact-img{height:180px}
   .cform-box{padding:24px 20px}
-  footer{padding:36px 16px 20px}
+  footer{padding:36px 16px 100px}
   .foot-top{grid-template-columns:1fr;gap:24px}
   .foot-bot{flex-direction:column;text-align:center;gap:8px}
   .hdr-c{margin-bottom:36px}
@@ -758,7 +767,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .trust-item{font-size:11px;padding:8px 12px}
   nav{padding:0 12px}
   .nav-right{gap:8px}
-  .btn-nav{padding:7px 12px;font-size:10px}
+  .btn-nav{padding:7px 12px;font-size:11px}
   /* WhatsApp label hide on small screens */
   .wa-label{display:none}
 }
@@ -797,16 +806,17 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .promo-vid{height:56vw!important;object-fit:contain!important;background:#ffffff}
   .promo-vid-overlay{position:relative!important;inset:auto!important;background:#ffffff!important;padding:24px 20px!important;align-items:center;justify-content:center;text-align:center}
   .promo-vid-overlay p,.promo-vid-overlay h2{color:#333333!important;text-shadow:none!important}
-  .promo-vid-overlay em{color:#2ecc71!important;text-shadow:none!important}
+  .promo-vid-overlay em{color:#3a7d44!important;text-shadow:none!important}
   /* Footer */
-  footer{padding:16px 16px 12px}
+  footer{padding:16px 16px 96px}
   .foot-top{gap:10px;margin-bottom:12px;padding-bottom:12px}
   .foot-brand h3{font-size:14px;margin-bottom:2px}
-  .foot-brand small{font-size:9px;margin-bottom:4px}
-  .foot-brand p{font-size:10px;line-height:1.5}
-  .foot-col h4{font-size:9px;margin-bottom:6px}
-  .foot-col a{font-size:10px;margin-bottom:4px}
-  .foot-bot{gap:4px;font-size:9px}
+  .foot-brand small{font-size:11px;margin-bottom:4px}
+  .foot-brand p{font-size:12px;line-height:1.5}
+  .foot-col h4{font-size:11px;margin-bottom:6px}
+  .foot-col a{font-size:12px;padding:9px 0}
+  .foot-bot{gap:4px;font-size:11px}
+  .foot-bot a{padding:11px 8px}
   .foot-col-contact{display:none}
   /* Services section */
   .services{padding:24px 16px}
@@ -827,7 +837,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .testi-screenshot{display:none}
   /* 5. Smaller stat numbers */
   .stat-n{font-size:28px}
-  .stat-l{font-size:10px}
+  .stat-l{font-size:11px}
   /* 6. Hide about photo grid bottom row */
   .photo-grid-bottom{display:none}
   /* 7. Hide contact image */
@@ -835,9 +845,9 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   /* 8. Service areas stay on mobile: this tag list is the only internal link
      path from the homepage to the city pages. Compacted for small screens. */
   .areas{display:block;padding:18px 14px}
-  .areas-lbl{font-size:10px;margin-bottom:8px}
+  .areas-lbl{font-size:11px;margin-bottom:8px}
   .areas-tags{gap:6px}
-  .area-tag{font-size:11px;padding:5px 10px}
+  .area-tag{font-size:11px;padding:11px 12px}
   /* 9. Hide eyebrow labels */
   .eyebrow{display:none}
   /* 10. WhatsApp on mobile - keep readable and tappable */
@@ -966,7 +976,9 @@ nav, section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
   border-radius: 10px;
   max-width: 500px;
   width: 100%;
-  overflow: hidden;
+  max-height: calc(100vh - 40px);
+  overflow-x: hidden;
+  overflow-y: auto;
   box-shadow: 0 20px 60px rgba(0,0,0,.3);
   animation: popIn .3s ease;
 }
@@ -996,7 +1008,7 @@ nav, section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
   transition: border-color .2s;
   box-sizing: border-box;
 }
-.exit-body input:focus { border-color: var(--green); }
+.exit-body input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(58,125,68,.25); }
 .exit-submit {
   width: 100%; background: var(--green);
   color: white; border: none; padding: 14px;
@@ -1099,8 +1111,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <script src="/js/site-events.js"></script>
 <!-- EmailJS SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>emailjs.init('XaRbQXuY4FSpEz0aE');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" onload="if(window.emailjs)emailjs.init('XaRbQXuY4FSpEz0aE')"></script>
 <!-- GA conversion event tracking (phone, WhatsApp, mid-CTA clicks) -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -1123,6 +1134,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -1149,7 +1161,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="tel:8002161005" class="nav-phone">(800) 216-1005</a>
     <a href="#contact" class="btn-nav">Free Estimate</a>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -1163,15 +1175,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="tel:8002161005">(800) 216-1005</a>
   <a href="#contact" onclick="closeMenu()">Get Free Estimate</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('mobileMenu').classList.toggle('open');
+  var open=document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded',open?'true':'false');
 }
 function closeMenu(){
   document.getElementById('hamburger').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded','false');
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 document.addEventListener('click', function(e){
   var menu = document.getElementById('mobileMenu');
   var burger = document.getElementById('hamburger');
@@ -1210,7 +1226,7 @@ document.addEventListener('click', function(e){
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-stars">★★★★★</div>
-    <h1>Transform Your LA Home<br>Without the Stress</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">Transform Your LA Home<br>Without the Stress</h1>
     <p class="hero-sub">Written scope. Locked price. Weekly updates. 500+ projects delivered on time across Culver City and the Westside.</p>
     <div class="hero-btns">
       <a href="#contact" class="btn-green">Get Your FREE Estimate</a>
@@ -1381,9 +1397,9 @@ document.addEventListener('click', function(e){
   <!-- Header -->
   <div style="text-align:center;padding:0 20px 52px;position:relative;z-index:2;">
     <div style="display:inline-block;position:relative;">
-      <span style="font-family:Georgia,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#2ecc71;font-weight:600;display:block;margin-bottom:14px;">Every Project. Every Day.</span>
-      <h2 style="font-family:'Merriweather',Georgia,serif;font-size:clamp(32px,5vw,52px);color:#fff;margin:0;line-height:1.1;font-weight:900;">Our Crew <em style="font-style:italic;color:#2ecc71;">In Action</em></h2>
-      <div style="width:48px;height:3px;background:#2ecc71;margin:20px auto 0;border-radius:2px;"></div>
+      <span style="font-family:Georgia,serif;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#7dd98a;font-weight:600;display:block;margin-bottom:14px;">Every Project. Every Day.</span>
+      <h2 style="font-family:'Merriweather',Georgia,serif;font-size:clamp(32px,5vw,52px);color:#fff;margin:0;line-height:1.1;font-weight:900;">Our Crew <em style="font-style:italic;color:#7dd98a;">In Action</em></h2>
+      <div style="width:48px;height:3px;background:#7dd98a;margin:20px auto 0;border-radius:2px;"></div>
     </div>
   </div>
 
@@ -1490,7 +1506,7 @@ document.addEventListener('click', function(e){
         <img class="thumb" src="images/home/about-thumb-completed.jpg" alt="Completed project" width="734" height="900" loading="lazy" decoding="async">
       </div>
   <div style="text-align:center;margin-top:28px;padding-bottom:20px;">
-    <a href="https://www.yelp.com/biz_photos/new-cali-construction-culver-city" target="_blank"
+    <a href="https://www.yelp.com/biz_photos/new-cali-construction-culver-city" target="_blank" rel="noopener"
        style="display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:var(--green);color:white;border-radius:4px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(58,125,68,.35);"
        onmouseover="this.style.background='var(--green-dk)';this.style.boxShadow='0 6px 20px rgba(58,125,68,.5)';this.style.transform='translateY(-1px)'"
        onmouseout="this.style.background='var(--green)';this.style.boxShadow='0 4px 16px rgba(58,125,68,.35)';this.style.transform='translateY(0)'">
@@ -1557,7 +1573,7 @@ document.addEventListener('click', function(e){
       <div class="stat-n">500+</div>
       <div class="stat-l">Projects Delivered On Time</div>
     </div>
-    <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" rel="noopener" class="stat" aria-label="Read our 50+ five-star reviews on Yelp">
+    <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" rel="noopener" class="stat" aria-label="50+ Five-Star Yelp Reviews, read them on Yelp">
       <div class="stat-n">50+</div>
       <div class="stat-l">Five-Star Yelp Reviews &rarr;</div>
     </a>
@@ -1597,7 +1613,7 @@ document.addEventListener('click', function(e){
         </div>
         <div class="cdet">
           <div class="cdet-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-          <div class="cdet-txt"><span>Email</span><a href="mailto:Info@NewCaliConstruction.com">Info@NewCaliConstruction.com</a></div>
+          <div class="cdet-txt"><span>Email</span><a data-eml href="#contactForm">Use the form on this page</a></div>
         </div>
         <div class="cdet">
           <div class="cdet-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
@@ -1605,13 +1621,13 @@ document.addEventListener('click', function(e){
         </div>
       </div>
       <div class="social-row" style="margin-top:32px;">
-        <a href="https://www.facebook.com/profile.php?id=61550646516784" target="_blank" class="soc-btn soc-btn-fb" title="Facebook">
+        <a href="https://www.facebook.com/profile.php?id=61550646516784" target="_blank" rel="noopener" class="soc-btn soc-btn-fb" title="Facebook">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
         </a>
-        <a href="https://www.instagram.com/newcaliconstruction/" target="_blank" class="soc-btn soc-btn-ig" title="Instagram">
+        <a href="https://www.instagram.com/newcaliconstruction/" target="_blank" rel="noopener" class="soc-btn soc-btn-ig" title="Instagram">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
         </a>
-        <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" class="soc-btn" style="background:#d32323;" title="Yelp">
+        <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" rel="noopener" class="soc-btn" style="background:#d32323;" title="Yelp">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M20.16 12.73l-5.5 1.67c-.57.17-1.07-.4-.84-.95l2.1-5.27a.83.83 0 011.5-.06l3.4 4.6a.83.83 0 01-.66 1.01zm-2.37 4.1l-4.5-3.2c-.47-.33-.4-1.05.12-1.28l5.27-2.1c.55-.22 1.1.27.97.84l-1 4.73a.83.83 0 01-1.36.61zM12 13.5c-.28 0-.5-.22-.5-.5V6c0-.28.22-.5.5-.5s.5.22.5.5v7c0 .28-.22.5-.5.5zm-1.38 1.27l-5.5-1.67a.83.83 0 01-.66-1l3.4-4.6a.83.83 0 011.5.06l2.1 5.27c.23.55-.27 1.12-.84.94zm.75 1.73l-1 4.73c-.13.57-.77.8-1.22.45l-3.9-3.1a.83.83 0 01.12-1.38l4.5-3.2c.52-.37 1.24.1 1.12.7zM12 22c-.28 0-.5-.22-.5-.5V17c0-.28.22-.5.5-.5s.5.22.5.5v4.5c0 .28-.22.5-.5.5z"/></svg>
         </a>
         <a href="https://g.page/r/CUoeap5eBeBcEBM/review" target="_blank" rel="noopener" class="soc-btn" style="background:#4285F4;" title="Google Reviews">
@@ -1626,18 +1642,18 @@ document.addEventListener('click', function(e){
         <h3>Send Us a Message</h3>
         <form id="contactForm" onsubmit="submitForm(event)">
           <input type="hidden" name="access_key" value="3f2d97e0-cedd-4b40-9bfc-72cab8332e94">
-          <input type="hidden" name="to" value="Info@NewCaliConstruction.com">
+          <input type="hidden" name="to" value="">
           <input type="hidden" name="subject" value="New Lead - New Cali Construction Website">
           <input type="hidden" name="from_name" value="New Cali Construction Website">
           <div class="form-row">
-            <div class="fg"><label>First Name</label><input type="text" name="first_name" id="fn" placeholder="John" required></div>
-            <div class="fg"><label>Last Name</label><input type="text" name="last_name" id="ln" placeholder="Smith"></div>
+            <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
+            <div class="fg"><label for="ln">Last Name</label><input type="text" name="last_name" id="ln" autocomplete="family-name" placeholder="Smith"></div>
           </div>
-          <div class="fg"><label>Email</label><input type="email" name="email" id="em" placeholder="john@email.com" required></div>
+          <div class="fg"><label for="em">Email</label><input type="email" name="email" id="em" autocomplete="email" placeholder="john@email.com" required></div>
           <div class="fg"><label for="phone">Phone (optional)</label><input type="tel" name="phone" id="phone" autocomplete="tel" maxlength="40" placeholder="(310) 555-0123"></div>
-          <div class="fg"><label>Project ZIP Code</label><input type="text" name="zip" inputmode="numeric" placeholder="90232"></div>
+          <div class="fg"><label for="zip">Project ZIP Code</label><input type="text" name="zip" id="zip" autocomplete="postal-code" inputmode="numeric" placeholder="90232"></div>
           <div class="fg">
-            <label>What project are you interested in?</label>
+            <label for="proj">What project are you interested in?</label>
             <select name="project" id="proj">
               <option value="">Choose an option</option>
               <option>Kitchen Remodeling</option>
@@ -1647,7 +1663,7 @@ document.addEventListener('click', function(e){
               <option>Other</option>
             </select>
           </div>
-          <div class="fg"><label>Message</label><textarea name="message" id="msg" placeholder="Tell us about your project..."></textarea></div>
+          <div class="fg"><label for="msg">Message</label><textarea name="message" id="msg" placeholder="Tell us about your project..."></textarea></div>
           <p style="font-size:12px;color:var(--green-dk);font-weight:600;text-align:center;margin:2px 0 10px;letter-spacing:.01em;">Show up Day 1. Fixed price. Scope in writing.<br>A promise, not a slogan.</p>
           <button type="submit" class="form-btn">Send</button>
         </form>
@@ -1659,7 +1675,7 @@ document.addEventListener('click', function(e){
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Want a faster response?</p>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
           <a href="tel:8002161005" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:var(--green);color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">📞 (800) 216-1005</a>
-          <a href="https://wa.me/17149289011" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#25D366;color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">💬 WhatsApp Us</a>
+          <a href="https://wa.me/17149289011" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#25D366;color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">💬 WhatsApp Us</a>
         </div>
       </div>
     </div>
@@ -1682,10 +1698,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;New Cali team performed minor construction work in my Manhattan Beach office. Super easy to work with, very thorough, and mindful of our protocols. I highly recommend New Cali for your next renovation project!&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">T</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">T</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Trisha L.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Culver City, CA · Feb 2022</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Culver City, CA <span style="white-space:nowrap;">· Feb 2022</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1696,10 +1712,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;I hired New Cali to remodel a half bathroom. Asaf's communication was great - he walked me through the process. They were very flexible and did really high quality work. I was really happy, especially with their stellar communication.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">A</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">A</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Andrew H.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Marina Del Rey, CA · Feb 2026</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Marina Del Rey, CA <span style="white-space:nowrap;">· Feb 2026</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1710,10 +1726,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;New Cali Construction was incredibly quick, helpful, and professional. They responded quickly, sent someone for a quote right away, and completed the work early! Communication was super easy and we felt informed throughout.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">J</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">J</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Joe E.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Playa Vista, CA · Mar 2026</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Playa Vista, CA <span style="white-space:nowrap;">· Mar 2026</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1724,10 +1740,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;Asaf sent one of his guys out same day I reached out. It turned out to be an issue unrelated to their work. We were so grateful for their quick response. Five stars!&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">G</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">G</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Gail S.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Culver City, CA · Dec 2025</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Culver City, CA <span style="white-space:nowrap;">· Dec 2025</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1738,10 +1754,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;One of the best contractors I had the pleasure of working with - punctual, communicative, high quality, and with a fair payment plan. Cesar and Asaf took our bathroom to the studs and completely modernized it.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">J</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">J</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Jonathan B.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Culver City, CA · Feb 2025</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Culver City, CA <span style="white-space:nowrap;">· Feb 2025</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1752,10 +1768,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;We previously hired Asaf for the first part of our home renovation and were very happy. After meeting several other contractors, we knew our initial instincts were correct. Asaf made the process seamless from start to finish.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">T</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">T</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Tim Y.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">El Segundo, CA · May 2022</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">El Segundo, CA <span style="white-space:nowrap;">· May 2022</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1766,10 +1782,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;We were referred to New Cali to remodel our master bathroom. Our prior experience had been rough, so we were dubious. New Cali met and exceeded all expectations. Our experience was smooth, professional and dare I say pleasant!&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">K</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">K</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Kev E.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hawthorne, CA · Aug 2022</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Hawthorne, CA <span style="white-space:nowrap;">· Aug 2022</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1780,10 +1796,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;Huge crack in the ceiling of our garage. New Cali reinforced the beams, installed new drywall and got it back to perfect condition. Came quickly, started promptly, finished ahead of schedule. We hired them for a second job!&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">ML S.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Los Angeles, CA · Jan 2024</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Los Angeles, CA <span style="white-space:nowrap;">· Jan 2024</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1794,10 +1810,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;Look no further than New Cali Construction for ALL your renovation projects! Asaf and his team are the BEST in SoCal. I hired them for a full bathroom and kitchen renovation, then extended to electrical and painting. I feel VERY lucky.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">D</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">D</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Delish P.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Inglewood, CA · Dec 2021</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Inglewood, CA <span style="white-space:nowrap;">· Dec 2021</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1808,10 +1824,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;I worked with Asaf/New Cali for over a year on our whole home remodel - a complete gut with an addition. He finished within the time frame from his estimate. Overall a great experience, I would definitely work with him again.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Martin P.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Culver City, CA · Jul 2020</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Culver City, CA <span style="white-space:nowrap;">· Jul 2020</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1822,10 +1838,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;Excellent end-to-end experience. Water damage required new drywall, painting, and tiling. Asaf was extremely responsive, started work quickly, stayed on schedule, and had a very competitive rate. Daily updates throughout.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Michael M.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Marina Del Rey, CA · Oct 2021</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Marina Del Rey, CA <span style="white-space:nowrap;">· Oct 2021</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1836,10 +1852,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;We needed our windows refitted due to the previous seller cutting corners. Roi was awesome guiding us through the job. His team was thorough and patient with every detail. I totally recommend New Cali for their quality and honesty!&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">S</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">S</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Susan Y.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Playa Vista, CA · Jul 2021</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Playa Vista, CA <span style="white-space:nowrap;">· Jul 2021</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1850,10 +1866,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;I have a retail commercial building that needed a complete remodel. After several quotes, I chose New Cali Construction. The contracted time was 4 weeks and they finished right on time. I am a satisfied customer.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">M</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Michael C.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">El Segundo, CA · Mar 2019</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">El Segundo, CA <span style="white-space:nowrap;">· Mar 2019</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1864,10 +1880,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;We worked with New Cali converting our garage into an ADU. Asaf asked lots of questions and gave honest feedback - which is why we ultimately decided to single bid the project. I really appreciated his clear and prompt communication.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">I</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">I</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Ian B.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Culver City, CA · Feb 2021</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Culver City, CA <span style="white-space:nowrap;">· Feb 2021</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1878,10 +1894,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;They were very responsive, had great ideas and seemed really on top of things.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">J</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">J</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Jack K.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Hawthorne, CA · Feb 2023</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Hawthorne, CA <span style="white-space:nowrap;">· Feb 2023</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1892,10 +1908,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;We hired New Cali after looking at several bids. We had a major water leak in our laundry room and guest bathroom. Caesar was very professional. Workers came every day until completion - no no-show days. Work turned out very nice.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">L</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">L</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Lynn H.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Inglewood, CA · Nov 2022</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Inglewood, CA <span style="white-space:nowrap;">· Nov 2022</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1906,10 +1922,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;We added a new custom fence in our backyard and a new door to our garage. Asaf and his team were an absolute pleasure. The price was very reasonable and the time frame very quick. Reasonably priced, easy to work with, and professional!&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">S</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">S</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Sam S.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Culver City, CA · Dec 2018</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Culver City, CA <span style="white-space:nowrap;">· Dec 2018</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1920,10 +1936,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;New Cali Construction remodeled our bathroom and closet space. Asaf was easy to work with and very transparent with budget and contract updates. We are very happy with the end results and will consider New Cali for future projects.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">A</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">A</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amanda S.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Los Angeles, CA · Jan 2020</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Los Angeles, CA <span style="white-space:nowrap;">· Jan 2020</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1934,10 +1950,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;After dealing with construction companies from hell, I came across New Cali. The estimate was clear, fair and honest. They did a great job and I would definitely recommend Asaf and his crew!!&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">S</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">S</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Shala T.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Marina Del Rey, CA · Jan 2019</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Marina Del Rey, CA <span style="white-space:nowrap;">· Jan 2019</span></div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1948,10 +1964,10 @@ document.addEventListener('click', function(e){
   <div style="padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;">
     <p style="font-size:13px;color:#444;line-height:1.75;font-style:italic;flex:1;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;">&ldquo;We recently remodeled our master bedroom ensuite bathroom. It was really nice working with a company that were professional and great communicators. Cesar was so kind and knowledgeable. I would highly recommend New Cali Construction.&rdquo;</p>
     <div style="display:flex;align-items:center;gap:12px;border-top:1px solid rgba(58,125,68,.1);padding-top:14px;">
-      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2ecc71,#7dd98a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">N</div>
+      <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#3a7d44,#4e9a5a);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:white;flex-shrink:0;">N</div>
       <div style="flex:1;min-width:0;">
         <div style="font-weight:700;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nyoka B.</div>
-        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Culver City, CA · 2023</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.35;">Culver City, CA · 2023</div>
       </div>
       <div style="color:#f5a623;font-size:13px;flex-shrink:0;">★★★★★</div>
     </div>
@@ -1960,7 +1976,7 @@ document.addEventListener('click', function(e){
 </div>
     <div style="text-align:center;margin-top:48px;">
       <div style="text-align:center;margin-top:52px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;">
-      <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" style="display:inline-flex;align-items:center;gap:12px;background:var(--green);color:white;padding:20px 44px;border-radius:6px;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 28px rgba(58,125,68,.35);transition:transform .2s,box-shadow .2s;animation:ctaPulse 2.5s ease-in-out infinite;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 14px 36px rgba(58,125,68,.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 28px rgba(58,125,68,.35)'">
+      <a href="https://www.yelp.com/biz/new-cali-construction-culver-city" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;background:var(--green);color:white;padding:20px 44px;border-radius:6px;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:.04em;box-shadow:0 8px 28px rgba(58,125,68,.35);transition:transform .2s,box-shadow .2s;animation:ctaPulse 2.5s ease-in-out infinite;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 14px 36px rgba(58,125,68,.5)'" onmouseout="this.style.transform='';this.style.boxShadow='0 8px 28px rgba(58,125,68,.35)'">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
         See All 50+ Five-Star Yelp Reviews
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -2108,11 +2124,11 @@ document.addEventListener('click', function(e){
 </script>
 
 <!-- LIGHTBOX -->
-<div id="ccLightbox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
-  <button onclick="closeLB()" style="position:absolute;top:24px;right:28px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer;line-height:1;">&#215;</button>
-  <button onclick="lbNav(-1)" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8592;</button>
+<div id="ccLightbox" role="dialog" aria-modal="true" aria-label="Crew photo gallery" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;align-items:center;justify-content:center;backdrop-filter:blur(8px);">
+  <button onclick="closeLB()" aria-label="Close gallery" style="position:absolute;top:24px;right:28px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer;line-height:1;">&#215;</button>
+  <button onclick="lbNav(-1)" aria-label="Previous photo" style="position:absolute;left:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8592;</button>
   <img id="ccLbImg" src="" alt="" style="max-width:90vw;max-height:85vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,.8);display:block;">
-  <button onclick="lbNav(1)" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8594;</button>
+  <button onclick="lbNav(1)" aria-label="Next photo" style="position:absolute;right:20px;top:50%;transform:translateY(-50%);background:rgba(58,125,68,.7);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;">&#8594;</button>
   <div id="ccLbCount" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:13px;letter-spacing:.1em;font-family:Georgia,serif;"></div>
 </div>
 
@@ -2121,7 +2137,8 @@ document.addEventListener('click', function(e){
 .cc-inner{display:flex;gap:14px;width:max-content;}
 .cc-track-r1 .cc-inner{animation:ccScroll1 55s linear infinite;}
 .cc-track-r2 .cc-inner{animation:ccScroll2 65s linear infinite;}
-.cc-track-r1:hover .cc-inner,.cc-track-r2:hover .cc-inner{animation-play-state:paused;}
+.cc-track-r1:hover .cc-inner,.cc-track-r2:hover .cc-inner,.cc-track:focus-within .cc-inner{animation-play-state:paused;}
+.cc-card:focus-visible{outline:3px solid #7dd98a;outline-offset:3px;z-index:10;}
 @keyframes ccScroll1{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes ccScroll2{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
 .cc-card{
@@ -2133,7 +2150,7 @@ document.addEventListener('click', function(e){
 }
 .cc-card:nth-child(odd){transform:rotate(-1.8deg);}
 .cc-card:nth-child(even){transform:rotate(1.4deg);}
-.cc-card:hover{transform:rotate(0deg) scale(1.06)!important;box-shadow:0 16px 48px rgba(58,125,68,.45),0 0 0 2px #2ecc71;z-index:10;}
+.cc-card:hover{transform:rotate(0deg) scale(1.06)!important;box-shadow:0 16px 48px rgba(58,125,68,.45),0 0 0 2px #3a7d44;z-index:10;}
 .cc-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
 .cc-card:hover img{transform:scale(1.08);}
 .cc-card::after{
@@ -2176,6 +2193,7 @@ document.addEventListener('click', function(e){
     "images/home/gallery-19.jpg",
     "images/home/gallery-20.jpg"];
   var lbIdx=0;
+  var lbOpener=null;
 
   function buildRow(containerId,imgs){
     var el=document.getElementById(containerId);
@@ -2201,8 +2219,21 @@ document.addEventListener('click', function(e){
 
       card.addEventListener('click',function(){
         lbIdx=parseInt(this.getAttribute('data-idx'));
+        lbOpener=this;
         openLB();
       });
+      /* Keyboard: the first copy of each photo is a button; the looped
+         duplicate is hidden from the tab order and from screen readers. */
+      if(i<imgs.length){
+        card.setAttribute('role','button');
+        card.setAttribute('tabindex','0');
+        card.setAttribute('aria-label','Open crew photo '+(realIdx+1));
+        card.addEventListener('keydown',function(e){
+          if(e.key==='Enter'||e.key===' '){e.preventDefault();this.click();}
+        });
+      }else{
+        card.setAttribute('aria-hidden','true');
+      }
 
       el.appendChild(card);
     });
@@ -2221,17 +2252,22 @@ document.addEventListener('click', function(e){
     lb.style.display='flex';
     updateLB();
     document.addEventListener('keydown',lbKey);
+    var x=lb.querySelector('button'); if(x&&lbOpener) x.focus();
   };
   window.closeLB=function(){
     document.getElementById('ccLightbox').style.display='none';
     document.removeEventListener('keydown',lbKey);
+    if(lbOpener&&document.contains(lbOpener)){lbOpener.focus();}
+    lbOpener=null;
   };
   window.lbNav=function(dir){
     lbIdx=(lbIdx+dir+allImgs.length)%allImgs.length;
     updateLB();
   };
   function updateLB(){
-    document.getElementById('ccLbImg').src=allImgs[lbIdx];
+    var lbImg=document.getElementById('ccLbImg');
+    lbImg.src=allImgs[lbIdx];
+    lbImg.alt='New Cali Construction crew '+(lbIdx+1);
     document.getElementById('ccLbCount').textContent=(lbIdx+1)+' / '+allImgs.length;
   }
   function lbKey(e){
@@ -2326,7 +2362,7 @@ document.addEventListener('click', function(e){
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         (800) 216-1005
       </a>
-      <a href="https://wa.me/17149289011" target="_blank" class="midcta-wa">
+      <a href="https://wa.me/17149289011" target="_blank" rel="noopener" class="midcta-wa">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         WhatsApp Us
       </a>
@@ -2360,6 +2396,7 @@ document.addEventListener('click', function(e){
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">
@@ -2387,7 +2424,7 @@ document.addEventListener('click', function(e){
   <div class="foot-bot">
     <span>© 2026 New Cali Construction Inc. All Rights Reserved.</span>
     <span>Garage Conversions · Kitchen Remodeling · Room Additions · Bathroom Renovation · General Contracting</span>
-    <a href="privacy-policy.html" style="color:rgba(255,255,255,.42);text-decoration:none">Privacy Policy</a>
+    <a href="privacy-policy.html" style="color:rgba(255,255,255,.84);text-decoration:none">Privacy Policy</a>
   </div>
 </footer>
 
@@ -2479,6 +2516,23 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 /* Form */
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -2507,6 +2561,7 @@ async function submitForm(e) {
     if (json.success) {
       document.getElementById('cform').style.display = 'none';
       document.getElementById('formOk').style.display = 'block';
+      try { var okBox = document.getElementById('formOk'); okBox.setAttribute('role','status'); okBox.setAttribute('tabindex','-1'); okBox.style.outline = 'none'; okBox.focus(); } catch (err) { /* Focus is a nicety; never block the confirmation. */ }
       try {
         if (typeof gtag === 'function') {
           gtag('event', 'form_submit_success', {'event_category':'conversion','event_label':'contact_form'});
@@ -2516,12 +2571,12 @@ async function submitForm(e) {
     } else {
       btn.textContent = 'Send';
       btn.disabled = false;
-      alert('Something went wrong. Please try again or call us at (800) 216-1005.');
+      ncFormError(btn);
     }
   } catch(err) {
     btn.textContent = 'Send';
     btn.disabled = false;
-    alert('Something went wrong. Please try again or call us at (800) 216-1005.');
+    ncFormError(btn);
   }
 }
 </script>
@@ -2532,7 +2587,7 @@ async function submitForm(e) {
     <span style="font-size:13px;font-weight:600;color:#111;white-space:nowrap;">For a quick response</span>
     <span style="font-size:20px;animation:pointRight 1s ease-in-out infinite;">👉</span>
   </div>
-  <a href="https://wa.me/17149289011" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <a href="https://wa.me/17149289011" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 </div>
@@ -2618,9 +2673,9 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <!-- Exit Intent Popup -->
-<div class="exit-overlay" id="exitPopup">
+<div class="exit-overlay" id="exitPopup" role="dialog" aria-modal="true" aria-label="Free estimate offer">
   <div class="exit-box" style="position:relative;">
-    <span class="exit-close" onclick="closeExit()">×</span>
+    <span class="exit-close" role="button" tabindex="0" aria-label="Close" onclick="closeExit()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeExit();}">×</span>
     <div class="exit-top">
       <div style="font-size:36px;margin-bottom:12px;">🏠</div>
       <h2>Before You Go...</h2>
@@ -2629,14 +2684,14 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="exit-body">
       <form onsubmit="submitExit(event)">
         <input type="hidden" name="access_key" value="3f2d97e0-cedd-4b40-9bfc-72cab8332e94">
-        <input type="hidden" name="to" value="Info@NewCaliConstruction.com">
+        <input type="hidden" name="to" value="">
         <input type="hidden" name="subject" value="Exit Intent Lead - New Cali Construction">
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="email" name="email" placeholder="Your email" required>
-        <input type="tel" name="phone" placeholder="Phone number (optional)">
+        <input type="text" name="name" autocomplete="name" placeholder="Your name" aria-label="Your name" required>
+        <input type="email" name="email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
+        <input type="tel" name="phone" autocomplete="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)">
         <button type="submit" class="exit-submit">Yes, Send Me a Free Estimate →</button>
       </form>
-      <span class="exit-skip" onclick="closeExit()">No thanks, I'll pass on a free estimate</span>
+      <span class="exit-skip" role="button" tabindex="0" onclick="closeExit()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();closeExit();}">No thanks, I'll pass on a free estimate</span>
     </div>
   </div>
 </div>
@@ -2672,8 +2727,11 @@ document.addEventListener('mouseleave', function(e) {
 });
 function closeExit() {
   document.getElementById('exitPopup').classList.remove('show');
-  sessionStorage.setItem('exitClosed','1');
+  try { sessionStorage.setItem('exitClosed','1'); } catch (err) { /* storage blocked: the popup still closes */ }
 }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && document.getElementById('exitPopup').classList.contains('show')) closeExit();
+});
 async function submitExit(e) {
   e.preventDefault();
   var btn = e.target.querySelector('button');
@@ -2693,7 +2751,7 @@ async function submitExit(e) {
   } catch(err) {
     btn.textContent = 'Yes, Send Me a Free Estimate →';
     btn.disabled = false;
-    alert('Something went wrong and your request was not sent. Please try again or call us at (800) 216-1005.');
+    ncFormError(btn);
     return;
   }
   document.getElementById('exitPopup').innerHTML = '<div style="padding:48px;text-align:center;"><div style="font-size:44px;margin-bottom:12px">🎉</div><h3 style="font-family:Merriweather,serif;color:var(--green-dk);font-size:22px;margin-bottom:8px;">Thanks! We\'ll be in touch soon.</h3><p style="color:var(--muted);">Or call us now at <a href="tel:8002161005" style="color:var(--green);font-weight:600;">(800) 216-1005</a></p><button onclick="closeExit()" style="margin-top:20px;background:var(--green);color:white;border:none;padding:10px 24px;border-radius:4px;cursor:pointer;font-family:Inter,sans-serif;font-weight:600;">Close</button></div>';
@@ -2891,6 +2949,7 @@ if ('ontouchstart' in window) {
 <!-- Accessibility Widget -->
 <style>
 #a11y-btn{position:fixed;bottom:18px;left:18px;z-index:9990;width:28px;height:28px;border-radius:50%;background:rgba(80,80,80,0.35);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s;}
+#a11y-btn::after{content:'';position:absolute;inset:-8px}
 #a11y-btn:hover{background:rgba(80,80,80,0.6);}
 #a11y-panel{position:fixed;bottom:54px;left:18px;z-index:9989;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:14px 16px;width:190px;display:none;font-family:Inter,sans-serif;}
 #a11y-panel.open{display:block;}
@@ -2954,13 +3013,21 @@ if ('ontouchstart' in window) {
     var f=[];
     if(document.getElementById('a11y-contrast').checked)f.push('contrast(1.6)');
     if(document.getElementById('a11y-gray').checked)f.push('grayscale(100%)');
-    document.body.style.filter=f.join(' ');
+    document.documentElement.style.filter=f.join(' ');
   };
   window.a11yLinks=function(el){
     var s=document.getElementById('a11y-links-style');
     if(!s){s=document.createElement('style');s.id='a11y-links-style';document.head.appendChild(s);}
     s.textContent=el.checked?'a{text-decoration:underline!important;}':'';
   };
+})();
+</script>
+<script>
+/* The office address is assembled here so it never sits in the page source. */
+(function(){
+  var a=['Info','NewCaliConstruction.com'].join('@');
+  document.querySelectorAll('input[type="hidden"][name="to"]').forEach(function(i){i.value=a;});
+  document.querySelectorAll('a[data-eml]').forEach(function(l){l.href='mailto:'+a;l.textContent=a;});
 })();
 </script>
 </body>

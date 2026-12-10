@@ -87,7 +87,7 @@ const CITIES = [
     services: {
       kitchen: 'Condo and townhome kitchens reworked within the building’s existing plumbing risers - new cabinetry, stone, appliances and lighting.',
       bathroom: 'Primary and guest baths in stacked buildings, waterproofed and inspected properly so the unit below never becomes your problem.',
-      adu: 'ADUs are rarely possible on association-governed lots. We will tell you straight whether yours qualifies before you spend anything on plans.',
+      adu: 'ADUs are rarely possible on association-governed lots. We will tell you straight whether yours qualifies before you invest anything in plans.',
       home: 'Full interior remodels of Playa Vista townhomes - flooring, millwork, bathrooms and kitchen as one coordinated, HOA-approved scope.'
     },
     faqs: [
@@ -167,7 +167,7 @@ const CITIES = [
     services: {
       kitchen: 'Condo kitchens rebuilt within the building’s existing risers, with hardware and finishes chosen to survive a waterfront unit.',
       bathroom: 'Full waterproofing, correctly sized ventilation and corrosion-resistant fixtures - the three things that decide how a marina bathroom ages.',
-      adu: 'ADUs rarely apply on leasehold or association parcels here. We will confirm your situation honestly before you spend on plans.',
+      adu: 'ADUs rarely apply on leasehold or association parcels here. We will confirm your situation honestly before you invest in plans.',
       home: 'Whole-unit townhome and condo renovations coordinated with building management from first submittal to final walkthrough.'
     },
     faqs: [
@@ -222,7 +222,7 @@ const CITIES = [
   {
     slug: 'pacific-palisades',
     name: 'Pacific Palisades',
-    title: 'Pacific Palisades Rebuild & Remodeling Contractor | New Cali Construction',
+    title: 'Pacific Palisades Rebuild & Remodeling | New Cali Construction',
     desc: 'Pacific Palisades contractor after the January 2025 fire - ground-up rebuilds, smoke and heat damage renovation, ADUs and remodeling. Design-build, Lic #1008892.',
     h1: 'Rebuild & Remodeling Contractor in Pacific Palisades',
     introH2: 'What building in Pacific Palisades <em>actually involves now</em>',
@@ -293,7 +293,7 @@ const CITIES = [
   {
     slug: 'westchester',
     name: 'Westchester',
-    title: 'Remodeling Contractor in Westchester, Los Angeles | New Cali Construction',
+    title: 'Remodeling Contractor in Westchester, LA | New Cali Construction',
     desc: 'Westchester remodeling contractor - Kentwood and Osage tract homes, ADUs and additions. LAX soundproofing handled correctly. Free estimate. Lic #1008892.',
     heroSub: 'Post-war Kentwood and Osage tract homes - the best ADU lots on the Westside, and a soundproofing package you should not tear out by accident.',
     heroImg: '/images/adu/adu-2.jpg',
@@ -535,7 +535,7 @@ const CITIES = [
   {
     slug: 'mid-city',
     name: 'Mid City',
-    title: 'Remodeling Contractor in Mid City, Los Angeles | New Cali Construction',
+    title: 'Remodeling Contractor in Mid City, LA | New Cali Construction',
     desc: 'Mid City LA remodeling contractor - 1920s Spanish and Craftsman homes, HPOZ-adjacent blocks, full renovations. Free estimate. Lic #1008892.',
     heroSub: '1920s Spanish and Craftsman homes with details worth saving - and older systems that need replacing behind them.',
     heroImg: '/images/bathroom/bathroom-4.jpg',
@@ -586,7 +586,9 @@ const HEAD_COMMON = `<meta charset="UTF-8">
 <meta name="robots" content="index, follow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">`;
 
-const HEAD_TAIL = `<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+const HEAD_TAIL = `<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/area.css">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -597,8 +599,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <script src="/js/site-events.js"></script>
 <!-- EmailJS SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>emailjs.init('XaRbQXuY4FSpEz0aE');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" onload="if(window.emailjs)emailjs.init('XaRbQXuY4FSpEz0aE')"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   function send(evt, label) {
@@ -636,7 +637,7 @@ const NAV = `<nav>
     <a href="tel:8002161005" class="nav-phone">(800) 216-1005</a>
     <a href="#contact" class="btn-nav">Free Estimate</a>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -650,15 +651,19 @@ const NAV = `<nav>
   <a href="#contact" onclick="closeMenu()">Contact</a>
   <a href="tel:8002161005">(800) 216-1005</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('mobileMenu').classList.toggle('open');
+  var open=document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded',open?'true':'false');
 }
 function closeMenu(){
   document.getElementById('hamburger').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded','false');
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 document.addEventListener('click', function(e){
   var menu = document.getElementById('mobileMenu');
   var burger = document.getElementById('hamburger');
@@ -675,7 +680,8 @@ const TRUST = `<div class="trust">
   <div class="trust-item">📄 <strong>Written Scope. Locked Price.</strong></div>
 </div>`;
 
-const footer = () => `<footer>
+const footer = () => `</main>
+<footer>
   <div class="foot-top">
     <div class="foot-brand">
       <h3>New Cali Construction</h3>
@@ -699,7 +705,7 @@ ${CITIES.slice(0, 5).map(c => `      <a href="/areas/${c.slug}/">${c.name}</a>`)
   <div class="foot-bot">
     <span>© 2026 New Cali Construction Inc. All Rights Reserved.</span>
     <span>Garage Conversions · Kitchen Remodeling · Room Additions · Bathroom Renovation</span>
-    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.42);text-decoration:none">Privacy Policy</a>
+    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.84);text-decoration:none">Privacy Policy</a>
   </div>
 </footer>`;
 
@@ -757,7 +763,7 @@ const WA_AND_A11Y = `<div class="wa-wrap">
     var f=[];
     if(document.getElementById('a11y-contrast').checked)f.push('contrast(1.6)');
     if(document.getElementById('a11y-gray').checked)f.push('grayscale(100%)');
-    document.body.style.filter=f.join(' ');
+    document.documentElement.style.filter=f.join(' ');
   };
   window.a11yLinks=function(el){
     var s=document.getElementById('a11y-links-style');
@@ -780,14 +786,14 @@ const contactForm = city => `<div id="contact" class="area-sec area-sec-alt">
         <input type="hidden" name="subject" value="New Lead (${esc(city.name)}) - New Cali Construction Website">
         <input type="hidden" name="service_area" value="${esc(city.name)}">
         <div class="form-row">
-          <div class="fg"><label>First Name</label><input type="text" name="first_name" id="fn" placeholder="John" required></div>
-          <div class="fg"><label>Last Name</label><input type="text" name="last_name" placeholder="Smith"></div>
+          <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
+          <div class="fg"><label for="ln">Last Name</label><input type="text" name="last_name" id="ln" autocomplete="family-name" placeholder="Smith"></div>
         </div>
-        <div class="fg"><label>Email</label><input type="email" name="email" id="em" placeholder="john@email.com" required></div>
-        <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(310) 555-0000"></div>
-        <div class="fg"><label>Project ZIP Code</label><input type="text" name="zip" inputmode="numeric" placeholder="90232"></div>
+        <div class="fg"><label for="em">Email</label><input type="email" name="email" id="em" autocomplete="email" placeholder="john@email.com" required></div>
+        <div class="fg"><label for="ph">Phone</label><input type="tel" name="phone" id="ph" autocomplete="tel" placeholder="(310) 555-0000"></div>
+        <div class="fg"><label for="zip">Project ZIP Code</label><input type="text" name="zip" id="zip" autocomplete="postal-code" inputmode="numeric" placeholder="90232"></div>
         <div class="fg">
-          <label>What project are you interested in?</label>
+          <label for="proj">What project are you interested in?</label>
           <select name="project" id="proj">
             <option value="">Choose an option</option>
 ${(city.extraFormOptions || []).map(o => `            <option>${esc(o)}</option>`).join('\n')}${city.extraFormOptions ? '\n' : ''}            <option>Kitchen Remodeling</option>
@@ -797,7 +803,7 @@ ${(city.extraFormOptions || []).map(o => `            <option>${esc(o)}</option>
             <option>Other</option>
           </select>
         </div>
-        <div class="fg"><label>Message</label><textarea name="message" placeholder="Tell us about your ${esc(city.name)} project..."></textarea></div>
+        <div class="fg"><label for="msg">Message</label><textarea name="message" id="msg" placeholder="Tell us about your ${esc(city.name)} project..."></textarea></div>
         <button type="submit" class="form-btn">Send Message</button>
       </form>
     </div>
@@ -814,6 +820,23 @@ ${(city.extraFormOptions || []).map(o => `            <option>${esc(o)}</option>
   </div>
 </div>
 <script>
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -838,14 +861,15 @@ async function submitForm(e) {
     if (json.success) {
       document.getElementById('cform').style.display = 'none';
       document.getElementById('formOk').style.display = 'block';
+      try { var okBox = document.getElementById('formOk'); okBox.setAttribute('role','status'); okBox.setAttribute('tabindex','-1'); okBox.style.outline = 'none'; okBox.focus(); } catch (err) { /* Focus is a nicety; never block the confirmation. */ }
       try {
         if (typeof gtag === 'function') {
           gtag('event', 'form_submit_success', {'event_category':'conversion','event_label':'contact_form_${city.slug}'});
         }
       } catch (err) { /* Analytics must not interrupt the confirmation. */ }
       sendAutoresponder(data);
-    } else { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
-  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
+    } else { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
+  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
 }
 </script>`;
 
@@ -979,18 +1003,20 @@ ${schemaFaq}
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 ${NAV}
 
+<link rel="preload" as="image" href="${city.heroImg}" fetchpriority="high">
 <section class="area-hero" style="background-image:url('${city.heroImg}')">
   <div class="area-hero-inner">
     <nav class="area-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> › <a href="/areas/">Service Areas</a> › <span>${esc(city.name)}</span>
     </nav>
-    <h1>${esc(city.h1 || `Remodeling Contractor in ${city.name}`)}</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">${esc(city.h1 || `Remodeling Contractor in ${city.name}`)}</h1>
     <p>${esc(city.heroSub)}</p>
     <div class="area-hero-btns">
       <a href="#contact" class="btn-green">Get a Free Estimate →</a>
@@ -1013,7 +1039,7 @@ ${city.intro.map(p => `        <p class="area-lead">${esc(p)}</p>`).join('\n')}
       <div class="area-intro-img">
         <img src="${city.introImg}" width="1200" height="800" alt="Remodeling work by New Cali Construction" loading="lazy">
         <div class="area-hoods">
-          <h4>Where we work in ${esc(city.name)}</h4>
+          <h3>Where we work in ${esc(city.name)}</h3>
           <p>${esc(city.hoods)}</p>
         </div>
       </div>
@@ -1178,7 +1204,7 @@ ${WA_AND_A11Y}
 function hubPage() {
   const url = `${SITE}/areas/`;
   const title = 'Service Areas | New Cali Construction - Westside Los Angeles';
-  const desc = 'New Cali Construction remodels homes across Culver City and the Westside of Los Angeles. Find the local page for your city: permits, housing stock, and what a remodel there involves.';
+  const desc = 'New Cali Construction remodels homes across Culver City and the Westside of LA. Find your city: permits, housing stock, and what a remodel there involves.';
 
   const schema = ld({
     '@context': 'https://schema.org',
@@ -1227,18 +1253,20 @@ ${schema}
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 ${NAV}
 
+<link rel="preload" as="image" href="/images/home-remodel/home-remodel-1.jpg" fetchpriority="high">
 <section class="area-hero" style="background-image:url('/images/home-remodel/home-remodel-1.jpg')">
   <div class="area-hero-inner">
     <nav class="area-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> › <span>Service Areas</span>
     </nav>
-    <h1>Where We Build</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">Where We Build</h1>
     <p>We are based in Culver City and work across the Westside and South Bay. Every neighborhood below has its own permitting authority, its own housing stock and its own surprises - so each one has its own page.</p>
     <div class="area-hero-btns">
       <a href="#areas" class="btn-green">Find your area →</a>

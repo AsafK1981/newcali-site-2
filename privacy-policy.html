@@ -31,11 +31,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 </script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --green:#2ecc71;--green-dk:#2c5f33;--green-lt:#4e9a5a;
+  --green:#3a7d44;--green-dk:#2c5f33;--green-lt:#4e9a5a;
   --green-pale:#eef6f0;--white:#ffffff;--off:#f8f7f4;
   --text:#222;--muted:#666;--border:#e0e0e0;
 }
@@ -48,7 +50,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-logo-img{height:72px;width:auto;display:block}
 .nav-logo-text{display:flex;flex-direction:column}
 .nav-logo-name{font-family:'Merriweather',serif;font-size:16px;font-weight:700;color:var(--green-dk);line-height:1.2}
-.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.nav-logo-sub{font-size:11px;color:var(--muted);letter-spacing:.08em}
 .nav-links{display:flex;align-items:center;gap:24px;list-style:none}
 .nav-links a{color:var(--text);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
 .nav-links a:hover{color:var(--green)}
@@ -57,7 +59,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-phone:hover{color:var(--green)}
 .btn-nav{background:var(--green);color:white;padding:9px 20px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;white-space:nowrap}
 .btn-nav:hover{background:var(--green-dk)}
-.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px}
+.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px;position:relative}
+.hamburger::after{content:'';position:absolute;inset:-13px -9px}
 .hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
@@ -80,17 +83,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .divider{border:none;border-top:1px solid var(--border);margin:48px 0}
 
 /* FOOTER */
-footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 26px}
+footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 104px}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
 .foot-brand h3{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:white;margin-bottom:4px}
-.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:10px}
-.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.52)}
-.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;font-weight:600}
-.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.62);text-decoration:none;margin-bottom:9px;transition:color .2s}
+.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.74);display:block;margin-bottom:10px}
+.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.78)}
+.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:14px;font-weight:600}
+.foot-col a{display:block;font-size:13px;line-height:1.55;color:rgba(255,255,255,.84);text-decoration:none;padding:8px 0;margin-bottom:0;transition:color .2s}
 .foot-col a:hover{color:#a0d8a8}
-.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.32)}
-.foot-bot a{color:rgba(255,255,255,.42);text-decoration:none}
-.foot-bot a:hover{color:rgba(255,255,255,.72)}
+.foot-bot a{display:inline-block;padding:10px 8px;line-height:1.4}
+.foot-bot{align-items:center}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.74)}
+.foot-bot a{color:rgba(255,255,255,.84);text-decoration:none}
+.foot-bot a:hover{color:#fff}
 
 @media(max-width:1080px){
   nav{padding:0 16px;height:64px}
@@ -99,11 +104,11 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .hamburger{display:flex}
   .mobile-menu{top:64px}
   .nav-logo-name{font-size:14px}
-  .nav-logo-sub{font-size:9px}
+  .nav-logo-sub{font-size:11px}
   .nav-logo-img{height:48px}
   .nav-phone{font-size:12px}
   .btn-nav{padding:8px 14px;font-size:11px}
-  footer{padding:36px 16px 20px}
+  footer{padding:36px 16px 100px}
   .foot-top{grid-template-columns:1fr;gap:24px}
   .foot-bot{flex-direction:column;text-align:center;gap:8px}
 }
@@ -118,6 +123,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
 <script src="/js/lead-attribution.js" defer></script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -143,7 +149,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="tel:8002161005" class="nav-phone">(800) 216-1005</a>
     <a href="index.html#contact" class="btn-nav">Free Estimate</a>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -157,15 +163,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="tel:8002161005">(800) 216-1005</a>
   <a href="/index.html#contact" onclick="closeMenu()">Get Free Estimate</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('mobileMenu').classList.toggle('open');
+  var open=document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded',open?'true':'false');
 }
 function closeMenu(){
   document.getElementById('hamburger').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded','false');
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 document.addEventListener('click', function(e){
   var menu = document.getElementById('mobileMenu');
   var burger = document.getElementById('hamburger');
@@ -177,7 +187,7 @@ document.addEventListener('click', function(e){
 
 <div class="page-wrap">
 
-  <h1>Privacy Policy</h1>
+  <h1 id="main-content" style="scroll-margin-top:96px">Privacy Policy</h1>
   <p class="last-updated">Last updated: September 15, 2026</p>
 
   <p>New Cali Construction Inc. ("we," "us," or "our") operates the website <strong>newcaliconstruction.com</strong> (the "Site"). This Privacy Policy explains what information we collect, how we use it, and your rights regarding that information.</p>
@@ -238,7 +248,7 @@ document.addEventListener('click', function(e){
   <h2>10. New Cali Construction, Inc. Messaging Terms and Conditions</h2>
   <p>1. The messaging program consists of customer care and conversational messages from New Cali Construction, Inc., including responses to customer inquiries, scheduling and confirming estimates and appointments, and project status updates.</p>
   <p>2. You can cancel the SMS service at any time. Just text 'STOP' to the phone number from which you received messages. After you send the SMS message 'STOP' to us, we will send you an SMS message to confirm that you have been unsubscribed. After this, you will no longer receive SMS messages from us. If you want to join again, just sign up as you did the first time and we will start sending SMS messages to you again.</p>
-  <p>3. If you are experiencing issues with the messaging program you can reply with the keyword HELP for more assistance, or you can get help directly at <a href="mailto:info@newcaliconstruction.com">info@newcaliconstruction.com</a>.</p>
+  <p>3. If you are experiencing issues with the messaging program you can reply with the keyword HELP for more assistance, or you can get help directly at <a data-eml href="/#contact">our contact page</a>.</p>
   <p>4. Carriers are not liable for delayed or undelivered messages.</p>
   <p>5. As always, message and data rates may apply for any messages sent to you from us and to us from you. Message frequency will vary based on communication needs. If you have any questions about your text plan or data plan, it is best to contact your wireless provider.</p>
   <p>6. If you have any questions regarding privacy, please read our privacy policy contained in the rest of this document/page.</p>
@@ -260,6 +270,7 @@ document.addEventListener('click', function(e){
 
 </div>
 
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">
@@ -292,6 +303,7 @@ document.addEventListener('click', function(e){
 <!-- Accessibility Widget -->
 <style>
 #a11y-btn{position:fixed;bottom:18px;left:18px;z-index:9990;width:28px;height:28px;border-radius:50%;background:rgba(80,80,80,0.35);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s;}
+#a11y-btn::after{content:'';position:absolute;inset:-8px}
 #a11y-btn:hover{background:rgba(80,80,80,0.6);}
 #a11y-panel{position:fixed;bottom:54px;left:18px;z-index:9989;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:14px 16px;width:190px;display:none;font-family:Inter,sans-serif;}
 #a11y-panel.open{display:block;}
@@ -355,13 +367,21 @@ document.addEventListener('click', function(e){
     var f=[];
     if(document.getElementById('a11y-contrast').checked)f.push('contrast(1.6)');
     if(document.getElementById('a11y-gray').checked)f.push('grayscale(100%)');
-    document.body.style.filter=f.join(' ');
+    document.documentElement.style.filter=f.join(' ');
   };
   window.a11yLinks=function(el){
     var s=document.getElementById('a11y-links-style');
     if(!s){s=document.createElement('style');s.id='a11y-links-style';document.head.appendChild(s);}
     s.textContent=el.checked?'a{text-decoration:underline!important;}':'';
   };
+})();
+</script>
+<script>
+/* The office address is assembled here so it never sits in the page source. */
+(function(){
+  var a=['Info','NewCaliConstruction.com'].join('@');
+  document.querySelectorAll('input[type="hidden"][name="to"]').forEach(function(i){i.value=a;});
+  document.querySelectorAll('a[data-eml]').forEach(function(l){l.href='mailto:'+a;l.textContent=a;});
 })();
 </script>
 </body>

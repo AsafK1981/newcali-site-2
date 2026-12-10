@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Remodeling While You Live in the House | New Cali">
 <meta name="twitter:description" content="Most Westside remodels happen around a family that never moves out. Dust control, phasing the kitchen and bathroom, work hours, and what to ask before you sign.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -37,7 +39,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-logo-img{height:72px;width:auto;display:block}
 .nav-logo-text{display:flex;flex-direction:column}
 .nav-logo-name{font-family:'Merriweather',serif;font-size:16px;font-weight:700;color:var(--green-dk);line-height:1.2}
-.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.nav-logo-sub{font-size:11px;color:var(--muted);letter-spacing:.08em}
 .nav-links{display:flex;align-items:center;gap:24px;list-style:none}
 .nav-links a{color:var(--text);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
 .nav-links a:hover{color:var(--green)}
@@ -46,7 +48,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-phone:hover{color:var(--green)}
 .btn-nav{background:var(--green);color:white;padding:9px 20px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;white-space:nowrap}
 .btn-nav:hover{background:var(--green-dk)}
-.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px}
+.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px;position:relative}
+.hamburger::after{content:'';position:absolute;inset:-13px -9px}
 .hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
@@ -74,6 +77,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .svc-hero p{font-size:17px;opacity:.92;max-width:620px;margin:0 auto 30px;line-height:1.7;font-weight:300;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .back-link{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.8);text-decoration:none;font-size:13px;margin-bottom:22px;transition:color .2s}
 .back-link:hover{color:white}
+.back-link{position:relative}
+.back-link::after{content:'';position:absolute;left:0;right:0;top:-11px;bottom:-11px}
 
 /* ARTICLE BODY */
 .article-wrap{max-width:840px;margin:0 auto;padding:70px 40px 20px}
@@ -111,9 +116,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .svc-cta p{font-size:16px;opacity:.92;margin-bottom:28px;font-weight:300}
 .svc-cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .svc-cta .btn-wht{background:white;color:var(--green-dk)}
-.svc-cta-phone{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.55);color:white;padding:13px 28px;text-decoration:none;border-radius:4px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:background .2s}
+.svc-cta-phone{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.55);color:white;padding:13px 28px;text-decoration:none;border-radius:4px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:background .2s}
 .svc-cta-phone:hover{background:rgba(255,255,255,.24)}
-.svc-cta small{display:block;margin-top:20px;font-size:12px;opacity:.7;letter-spacing:.04em}
+.svc-cta small{display:block;margin-top:20px;font-size:12px;letter-spacing:.04em}
 
 /* BLOG INDEX */
 .blog-head{max-width:1000px;margin:0 auto;padding:70px 40px 30px;text-align:center}
@@ -130,15 +135,17 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .blog-card-more{font-size:12px;color:var(--green);font-weight:600;letter-spacing:.05em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px}
 
 /* FOOTER */
-footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 26px}
+footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 104px}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12);max-width:1100px;margin-left:auto;margin-right:auto}
 .foot-brand h3{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:white;margin-bottom:4px}
-.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:10px}
-.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.52)}
-.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;font-weight:600}
-.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.62);text-decoration:none;margin-bottom:9px;transition:color .2s}
+.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.74);display:block;margin-bottom:10px}
+.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.78)}
+.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:14px;font-weight:600}
+.foot-col a{display:block;font-size:13px;line-height:1.55;color:rgba(255,255,255,.84);text-decoration:none;padding:8px 0;margin-bottom:0;transition:color .2s}
 .foot-col a:hover{color:#a0d8a8}
-.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.32);max-width:1100px;margin:0 auto}
+.foot-bot a{display:inline-block;padding:10px 8px;line-height:1.4}
+.foot-bot{align-items:center}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.74);max-width:1100px;margin:0 auto}
 
 @media(max-width:1080px){
   nav{padding:0 16px;height:64px}
@@ -147,7 +154,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .mobile-menu{top:64px}
   .nav-logo-img{height:48px}
   .nav-logo-name{font-size:14px}
-  .nav-logo-sub{font-size:9px}
+  .nav-logo-sub{font-size:11px}
   .nav-phone{font-size:12px}
   .btn-nav{padding:8px 14px;font-size:11px}
   .svc-hero{min-height:auto;padding:100px 20px 60px}
@@ -157,7 +164,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .svc-cta{padding:40px 24px}
   .blog-grid{grid-template-columns:1fr;padding:16px 20px 50px}
   .blog-head{padding:48px 20px 24px}
-  footer{padding:36px 16px 20px}
+  footer{padding:36px 16px 100px}
   .foot-top{grid-template-columns:1fr;gap:24px}
   .foot-bot{flex-direction:column;text-align:center;gap:8px}
 }
@@ -166,10 +173,11 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
 .wa-float{width:64px;height:64px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 20px rgba(37,211,102,.5);text-decoration:none;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;animation:waPulse 2.5s infinite;position:relative}
 .wa-float:hover{transform:scale(1.14);box-shadow:0 10px 36px rgba(37,211,102,.8);animation:none}
 @keyframes waPulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.5)}50%{box-shadow:0 4px 28px rgba(37,211,102,.85),0 0 0 8px rgba(37,211,102,.15)}}
-@media(max-width:560px){.wa-label{display:none}}
+@media(max-width:560px){.wa-label{display:none}.nav-right{display:none}}
 
 /* Accessibility Widget */
 #a11y-btn{position:fixed;bottom:18px;left:18px;z-index:9990;width:28px;height:28px;border-radius:50%;background:rgba(80,80,80,0.35);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s}
+#a11y-btn::after{content:'';position:absolute;inset:-8px}
 #a11y-btn:hover{background:rgba(80,80,80,0.6)}
 #a11y-panel{position:fixed;bottom:54px;left:18px;z-index:9989;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:14px 16px;width:190px;display:none;font-family:Inter,sans-serif}
 #a11y-panel.open{display:block}
@@ -309,6 +317,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -333,7 +342,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="tel:8002161005" class="nav-phone">(800) 216-1005</a>
     <a href="/index.html#contact" class="btn-nav">Free Estimate</a>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -347,16 +356,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="tel:8002161005">(800) 216-1005</a>
   <a href="/index.html#contact" onclick="closeMenu()">Get Free Estimate</a>
 </div>
+<main>
 <script>
-function toggleMenu(){document.getElementById('hamburger').classList.toggle('open');document.getElementById('mobileMenu').classList.toggle('open');}
-function closeMenu(){document.getElementById('hamburger').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open');}
+function toggleMenu(){document.getElementById('hamburger').classList.toggle('open');var open=document.getElementById('mobileMenu').classList.toggle('open');document.getElementById('hamburger').setAttribute('aria-expanded',open?'true':'false');}
+function closeMenu(){document.getElementById('hamburger').classList.remove('open');document.getElementById('mobileMenu').classList.remove('open');document.getElementById('hamburger').setAttribute('aria-expanded','false');}document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
 document.addEventListener('click',function(e){var menu=document.getElementById('mobileMenu');var burger=document.getElementById('hamburger');if(menu&&burger&&!menu.contains(e.target)&&!burger.contains(e.target)){closeMenu();}});
 </script>
 <section class="svc-hero">
   <div class="svc-hero-bg" style="background-image:url('../../images/home-remodel/home-remodel-4.jpg');"></div>
   <div class="svc-hero-inner">
     <a href="/blog/" class="back-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> Back to Blog</a>
-    <h1>Remodeling While You Still Live in the House</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">Remodeling While You Still Live in the House</h1>
     <p>Most Westside remodels happen around a family that never moved out. Here is what a contractor should be doing about that, and the questions that tell you whether they will.</p>
     <a href="/index.html#contact" class="btn-green" style="font-size:14px;padding:14px 32px;">Get a Free Estimate &rarr;</a>
   </div>
@@ -468,6 +478,7 @@ the estimate. It changes the sequencing, and it is much cheaper to plan for than
     <small>CSLB #1008892 &middot; Since 2015 &middot; 500+ projects &middot; 50+ five-star Yelp reviews</small>
   </div>
 </div>
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">
@@ -494,7 +505,7 @@ the estimate. It changes the sequencing, and it is much cheaper to plan for than
   <div class="foot-bot">
     <span>&copy; 2026 New Cali Construction Inc. All Rights Reserved.</span>
     <span>Garage Conversions &middot; Kitchen Remodeling &middot; Room Additions &middot; Bathroom Renovation</span>
-    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.42);text-decoration:none">Privacy Policy</a>
+    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.84);text-decoration:none">Privacy Policy</a>
   </div>
 </footer>
 <div style="position:fixed;bottom:28px;right:28px;z-index:999;display:flex;align-items:center;gap:10px;">
@@ -502,7 +513,7 @@ the estimate. It changes the sequencing, and it is much cheaper to plan for than
     <span class="wa-label" style="font-size:13px;font-weight:600;color:#111;white-space:nowrap;">For a quick response</span>
     <span style="font-size:20px;">&#128072;</span>
   </div>
-  <a href="https://wa.me/17149289011" target="_blank" class="wa-float" title="Chat on WhatsApp">
+  <a href="https://wa.me/17149289011" target="_blank" rel="noopener" class="wa-float" title="Chat on WhatsApp">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884M20.52 3.449A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 </div>
@@ -523,7 +534,7 @@ the estimate. It changes the sequencing, and it is much cheaper to plan for than
   <div class="a11y-row"><label for="a11y-gray">Grayscale</label><label class="a11y-toggle"><input type="checkbox" id="a11y-gray" onchange="a11yFilter()"><span class="a11y-slider"></span></label></div>
 </div>
 <script>
-(function(){var panelOpen=false,fs=0;window.toggleA11y=function(){panelOpen=!panelOpen;document.getElementById('a11y-panel').classList.toggle('open',panelOpen);};document.addEventListener('click',function(e){if(panelOpen&&!document.getElementById('a11y-panel').contains(e.target)&&e.target.id!=='a11y-btn'){panelOpen=false;document.getElementById('a11y-panel').classList.remove('open');}});window.a11ySize=function(d){fs=Math.max(-3,Math.min(5,fs+d));document.documentElement.style.fontSize=(100+fs*10)+'%';};window.a11yFilter=function(){var f=[];if(document.getElementById('a11y-contrast').checked)f.push('contrast(1.6)');if(document.getElementById('a11y-gray').checked)f.push('grayscale(100%)');document.body.style.filter=f.join(' ');};window.a11yLinks=function(el){var s=document.getElementById('a11y-links-style');if(!s){s=document.createElement('style');s.id='a11y-links-style';document.head.appendChild(s);}s.textContent=el.checked?'a{text-decoration:underline!important;}':'';};})();
+(function(){var panelOpen=false,fs=0;window.toggleA11y=function(){panelOpen=!panelOpen;document.getElementById('a11y-panel').classList.toggle('open',panelOpen);};document.addEventListener('click',function(e){if(panelOpen&&!document.getElementById('a11y-panel').contains(e.target)&&e.target.id!=='a11y-btn'){panelOpen=false;document.getElementById('a11y-panel').classList.remove('open');}});window.a11ySize=function(d){fs=Math.max(-3,Math.min(5,fs+d));document.documentElement.style.fontSize=(100+fs*10)+'%';};window.a11yFilter=function(){var f=[];if(document.getElementById('a11y-contrast').checked)f.push('contrast(1.6)');if(document.getElementById('a11y-gray').checked)f.push('grayscale(100%)');document.documentElement.style.filter=f.join(' ');};window.a11yLinks=function(el){var s=document.getElementById('a11y-links-style');if(!s){s=document.createElement('style');s.id='a11y-links-style';document.head.appendChild(s);}s.textContent=el.checked?'a{text-decoration:underline!important;}':'';};})();
 </script>
 </body>
 </html>

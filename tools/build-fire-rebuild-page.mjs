@@ -17,7 +17,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.newcaliconstruction.com';
 const SRC = readFileSync(join(ROOT, 'kitchen.html'), 'utf8');
 
-const TITLE = 'Fire Rebuild & Smoke Damage Restoration Los Angeles | New Cali Construction';
+const TITLE = 'LA Fire Rebuild & Smoke Restoration | New Cali Construction';
 const DESC = 'Ground-up fire rebuilds and smoke, soot and heat damage renovation across LA and the Westside. Insurance scope review, permits, design-build. Lic #1008892.';
 const URL = `${SITE}/fire-rebuild.html`;
 const OGIMG = `${SITE}/images/home-remodel/home-remodel-1.jpg`;
@@ -112,7 +112,7 @@ const body = `<section class="svc-hero" style="background-image:url('images/home
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Back to Home
     </a>
-    <h1>Fire Rebuild &amp; Smoke Damage Restoration</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">Fire Rebuild &amp; Smoke Damage Restoration</h1>
     <p>Rebuilding what burned, and repairing what didn't. One licensed design-build contractor from insurance scope to final inspection.</p>
     <a href="#contact" class="btn-green" style="font-size:14px;padding:14px 32px;">Talk to Us About Your Property →</a>
   </div>
@@ -153,12 +153,12 @@ const body = `<section class="svc-hero" style="background-image:url('images/home
   <div class="svc-why">
     <h2>How a Rebuild Runs With Us</h2>
     <div class="svc-why-grid">
-      <div class="svc-why-card"><h4>1. We Walk the Property</h4><p>No quotes off a photo and a phone call. We see the lot or the house, and we look at what the fire actually did.</p></div>
-<div class="svc-why-card"><h4>2. We Read Your Insurance Scope</h4><p>We compare what your carrier agreed to pay for against what plan check will require you to build, and we show you the difference in writing.</p></div>
-<div class="svc-why-card"><h4>3. You Get a Line-Item Price</h4><p>Not a range. A written, itemized scope with a locked price, so you know what you are signing before anyone breaks ground.</p></div>
-<div class="svc-why-card"><h4>4. Design, Engineering &amp; Permits</h4><p>Architect, engineer, soils, utilities and the permit submittal - handled by us, tracked by us, with honest updates on where it stands.</p></div>
-<div class="svc-why-card"><h4>5. We Build It</h4><p>Foundation through final inspection with our own crews and long-standing subs, and weekly photo updates the whole way.</p></div>
-<div class="svc-why-card"><h4>6. We Stand Behind It</h4><p>Every project carries a warranty and our commitment long after the last inspection is signed off.</p></div>
+      <div class="svc-why-card"><h3>1. We Walk the Property</h3><p>No quotes off a photo and a phone call. We see the lot or the house, and we look at what the fire actually did.</p></div>
+<div class="svc-why-card"><h3>2. We Read Your Insurance Scope</h3><p>We compare what your carrier agreed to pay for against what plan check will require you to build, and we show you the difference in writing.</p></div>
+<div class="svc-why-card"><h3>3. You Get a Line-Item Price</h3><p>Not a range. A written, itemized scope with a locked price, so you know what you are signing before anyone breaks ground.</p></div>
+<div class="svc-why-card"><h3>4. Design, Engineering &amp; Permits</h3><p>Architect, engineer, soils, utilities and the permit submittal - handled by us, tracked by us, with honest updates on where it stands.</p></div>
+<div class="svc-why-card"><h3>5. We Build It</h3><p>Foundation through final inspection with our own crews and long-standing subs, and weekly photo updates the whole way.</p></div>
+<div class="svc-why-card"><h3>6. We Stand Behind It</h3><p>Every project carries a warranty and our commitment long after the last inspection is signed off.</p></div>
     </div>
   </div>
 
@@ -182,9 +182,9 @@ ${FAQS.map(f => `      <div class="faq-item"><h3 class="faq-q">${f.q}</h3><p cla
         <p class="svc-pricing-sub">We are not going to put a per-square-foot number on this page. On a fire rebuild it would be close to meaningless - slope, street access, fire-zone assemblies and how much of the lot's utilities survived move the figure more than the square footage does.</p>
       </div>
       <div class="svc-why-grid" style="max-width:900px;margin:0 auto">
-        <div class="svc-why-card"><h4>What we do instead</h4><p>Walk the property, read your insurance scope of loss, and come back with a written line-item price you can actually check line by line.</p></div>
-        <div class="svc-why-card"><h4>What breaks most budgets</h4><p>The gap between what insurance settled on and what current code requires. We put that number in front of you at estimate stage, not in month four.</p></div>
-        <div class="svc-why-card"><h4>What stays fixed</h4><p>The price is locked in writing before work begins. Scope changes need your signed approval, and overages on locked items are ours, not yours.</p></div>
+        <div class="svc-why-card"><h3>What we do instead</h3><p>Walk the property, read your insurance scope of loss, and come back with a written line-item price you can actually check line by line.</p></div>
+        <div class="svc-why-card"><h3>What breaks most budgets</h3><p>The gap between what insurance settled on and what current code requires. We put that number in front of you at estimate stage, not in month four.</p></div>
+        <div class="svc-why-card"><h3>What stays fixed</h3><p>The price is locked in writing before work begins. Scope changes need your signed approval, and overages on locked items are ours, not yours.</p></div>
       </div>
       <p class="svc-pricing-foot"><strong>Free assessments always.</strong> For remodel and ADU pricing ranges, see our <a href="index.html#pricing" style="color:var(--green-dk);font-weight:600">standard project tiers</a>.</p>
     </div>
@@ -261,14 +261,14 @@ ${ldService}
         <input type="hidden" name="subject" value="New Lead (Fire Rebuild) - New Cali Construction Website">
         <input type="hidden" name="service_line" value="Fire Rebuild / Smoke Damage">
         <div class="form-row">
-          <div class="fg"><label>First Name</label><input type="text" name="first_name" id="fn" placeholder="John" required></div>
-          <div class="fg"><label>Last Name</label><input type="text" name="last_name" placeholder="Smith"></div>
+          <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
+          <div class="fg"><label for="ln">Last Name</label><input type="text" name="last_name" id="ln" autocomplete="family-name" placeholder="Smith"></div>
         </div>
-        <div class="fg"><label>Email</label><input type="email" name="email" id="em" placeholder="john@email.com" required></div>
-        <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(310) 555-0000"></div>
-        <div class="fg"><label>Property ZIP Code</label><input type="text" name="zip" inputmode="numeric" placeholder="90272"></div>
+        <div class="fg"><label for="em">Email</label><input type="email" name="email" id="em" autocomplete="email" placeholder="john@email.com" required></div>
+        <div class="fg"><label for="ph">Phone</label><input type="tel" name="phone" id="ph" autocomplete="tel" placeholder="(310) 555-0000"></div>
+        <div class="fg"><label for="zip">Property ZIP Code</label><input type="text" name="zip" id="zip" autocomplete="postal-code" inputmode="numeric" placeholder="90272"></div>
         <div class="fg">
-          <label>What is the situation?</label>
+          <label for="proj">What is the situation?</label>
           <select name="project" id="proj">
             <option value="">Choose an option</option>
             <option>Ground-Up Rebuild (total loss)</option>
@@ -278,7 +278,7 @@ ${ldService}
             <option>Other</option>
           </select>
         </div>
-        <div class="fg"><label>Message</label><textarea name="message" placeholder="Tell us about the property, and where you are with your insurance claim if that's relevant..."></textarea></div>
+        <div class="fg"><label for="msg">Message</label><textarea name="message" id="msg" placeholder="Tell us about the property, and where you are with your insurance claim if that's relevant..."></textarea></div>
         <button type="submit" class="form-btn">Send Message</button>
       </form>
     </div>
@@ -289,7 +289,7 @@ ${ldService}
       <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Want a faster response?</p>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <a href="tel:8002161005" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:var(--green);color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">📞 (800) 216-1005</a>
-        <a href="https://wa.me/17149289011" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#25D366;color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">💬 WhatsApp Us</a>
+        <a href="https://wa.me/17149289011" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:11px 22px;background:#25D366;color:white;border-radius:6px;text-decoration:none;font-size:14px;font-weight:600;">💬 WhatsApp Us</a>
       </div>
     </div>
   </div>
@@ -320,7 +320,8 @@ out = out.replace(ldBlocks[0][0], `<script type="application/ld+json">\n${ldBrea
 out = out.replace(ldBlocks[2][0], `<script type="application/ld+json">\n${ldFaq}\n</script>`);
 
 // 3. body: hero through end of .svc-content
-out = replaceBetween(out, '<section class="svc-hero">', '<footer>', body, 'body');
+// the end marker is the closing </main> that wraps the page content in kitchen.html
+out = replaceBetween(out, '<section class="svc-hero">', '</main>', body + '\n', 'body');
 
 // 4. footer: ensure the new service link is present exactly once
 //    (kitchen.html already carries it site-wide; only add it if that ever changes)

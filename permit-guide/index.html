@@ -19,6 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Who Issues Your Building Permit on the Westside of LA">
 <meta name="twitter:description" content="Not every Westside address permits through LADBS. Seven cities run their own building departments and Marina del Rey goes to LA County. A city-by-city reference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/area.css">
 <style>
@@ -139,7 +141,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "name": "Are ADU rules the same everywhere in Los Angeles County?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. California state law sets a floor every jurisdiction has to meet, but individual cities layer their own requirements on top, so setbacks, height, coverage, parking and design standards can differ between two neighbouring cities. Culver City and Santa Monica each run their own ADU ordinance. The practical answer is always parcel-specific, which is why it should be checked against the current local rules before any design money is spent."
+        "text": "No. California state law sets a floor every jurisdiction has to meet, but individual cities layer their own requirements on top, so setbacks, height, coverage, parking and design standards can differ between two neighbouring cities. Culver City and Santa Monica each run their own ADU ordinance. The practical answer is always parcel-specific, which is why it should be checked against the current local rules before any design money is invested."
       }
     },
     {
@@ -163,6 +165,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:8px;z-index:10001;background:#fff;color:#1e4d28;padding:10px 16px;border-radius:4px;font:600 14px Inter,sans-serif;text-decoration:underline" onfocus="this.style.left='8px'" onblur="this.style.left='-9999px'">Skip to main content</a>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K4HV2NGB"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -188,7 +191,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a href="tel:8002161005" class="nav-phone">(800) 216-1005</a>
     <a href="#contact" class="btn-nav">Free Estimate</a>
   </div>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -201,15 +204,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <a href="#contact" onclick="closeMenu()">Contact</a>
   <a href="tel:8002161005">(800) 216-1005</a>
 </div>
+<main>
 <script>
 function toggleMenu(){
   document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('mobileMenu').classList.toggle('open');
+  var open=document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded',open?'true':'false');
 }
 function closeMenu(){
   document.getElementById('hamburger').classList.remove('open');
   document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded','false');
 }
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
+document.addEventListener('click',function(e){var menu=document.getElementById('mobileMenu');var burger=document.getElementById('hamburger');if(menu&&burger&&!menu.contains(e.target)&&!burger.contains(e.target)){closeMenu();}});
 </script>
 
 <section class="area-hero" style="background-image:url('/images/home-remodel/home-remodel-2.jpg')">
@@ -217,7 +225,7 @@ function closeMenu(){
     <nav class="area-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> &rsaquo; <span>Permit Guide</span>
     </nav>
-    <h1>Who Issues Your Building Permit on the Westside of LA</h1>
+    <h1 id="main-content" style="scroll-margin-top:96px">Who Issues Your Building Permit on the Westside of LA</h1>
     <p>Most homeowners assume every LA remodel goes through LADBS. On the Westside, for a lot of addresses, it does not. Here is who actually reviews your project, city by city.</p>
   </div>
 </section>
@@ -376,7 +384,7 @@ function closeMenu(){
       </div>
       <div class="area-faq-item">
         <h3 class="area-faq-q">Are ADU rules the same everywhere in Los Angeles County?</h3>
-        <p class="area-faq-a">No. California state law sets a floor every jurisdiction has to meet, but individual cities layer their own requirements on top, so setbacks, height, coverage, parking and design standards can differ between two neighbouring cities. Culver City and Santa Monica each run their own ADU ordinance. The practical answer is always parcel-specific, which is why it should be checked against the current local rules before any design money is spent.</p>
+        <p class="area-faq-a">No. California state law sets a floor every jurisdiction has to meet, but individual cities layer their own requirements on top, so setbacks, height, coverage, parking and design standards can differ between two neighbouring cities. Culver City and Santa Monica each run their own ADU ordinance. The practical answer is always parcel-specific, which is why it should be checked against the current local rules before any design money is invested.</p>
       </div>
       <div class="area-faq-item">
         <h3 class="area-faq-q">What approvals can stack on top of a building permit?</h3>
@@ -430,13 +438,13 @@ function closeMenu(){
         <input type="hidden" name="subject" value="New Lead (Permit Guide) - New Cali Construction Website">
         <input type="hidden" name="service_area" value="Permit Guide">
         <div class="form-row">
-          <div class="fg"><label>First Name</label><input type="text" name="first_name" id="fn" placeholder="John" required></div>
-          <div class="fg"><label>Last Name</label><input type="text" name="last_name" placeholder="Smith"></div>
+          <div class="fg"><label for="fn">First Name</label><input type="text" name="first_name" id="fn" autocomplete="given-name" placeholder="John" required></div>
+          <div class="fg"><label for="ln">Last Name</label><input type="text" name="last_name" id="ln" autocomplete="family-name" placeholder="Smith"></div>
         </div>
-        <div class="fg"><label>Email</label><input type="email" name="email" id="em" placeholder="john@email.com" required></div>
-        <div class="fg"><label>Phone</label><input type="tel" name="phone" placeholder="(310) 555-0000"></div>
-        <div class="fg"><label>Project ZIP Code</label><input type="text" name="zip" inputmode="numeric" placeholder="90232"></div>
-        <div class="fg"><label>Message</label><textarea name="message" placeholder="Your address or neighbourhood, and what you are planning..."></textarea></div>
+        <div class="fg"><label for="em">Email</label><input type="email" name="email" id="em" autocomplete="email" placeholder="john@email.com" required></div>
+        <div class="fg"><label for="ph">Phone</label><input type="tel" name="phone" id="ph" autocomplete="tel" placeholder="(310) 555-0000"></div>
+        <div class="fg"><label for="zip">Project ZIP Code</label><input type="text" name="zip" id="zip" autocomplete="postal-code" inputmode="numeric" placeholder="90232"></div>
+        <div class="fg"><label for="msg">Message</label><textarea name="message" id="msg" placeholder="Your address or neighbourhood, and what you are planning..."></textarea></div>
         <button type="submit" class="form-btn">Send Message</button>
       </form>
     </div>
@@ -451,9 +459,25 @@ function closeMenu(){
     </div>
   </div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>emailjs.init('XaRbQXuY4FSpEz0aE');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" onload="if(window.emailjs)emailjs.init('XaRbQXuY4FSpEz0aE')"></script>
 <script>
+/* Sending failed: say so next to the form, announced to screen readers, with a
+   tap-to-call number. Falls back to the old alert if the page shape is unexpected. */
+function ncFormError(btn) {
+  try {
+    var form = btn.form || btn.closest('form');
+    var box = form.querySelector('.nc-form-err');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'nc-form-err';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'margin:14px 0 0;padding:12px 14px;border-radius:8px;background:#fdecea;border:1px solid #f1b5b1;color:#8a1c1c;font-size:14px;line-height:1.5;text-align:left;';
+      form.appendChild(box);
+    }
+    box.innerHTML = 'Your message was not sent. Please try again, or call us at <a href="tel:8002161005" style="color:#8a1c1c;font-weight:700;text-decoration:underline;white-space:nowrap;">(800) 216-1005</a>.';
+  } catch (err) { alert('Please try again or call (800) 216-1005.'); }
+}
+
 /* Customer autoresponder. This is also the only trace the lost-lead watchdog
    can match when the Web3Forms notification gets quarantined upstream, so every
    form on the site must send it. Failures are logged, never swallowed. */
@@ -478,17 +502,19 @@ async function submitForm(e) {
     if (json.success) {
       document.getElementById('cform').style.display = 'none';
       document.getElementById('formOk').style.display = 'block';
+      try { var okBox = document.getElementById('formOk'); okBox.setAttribute('role','status'); okBox.setAttribute('tabindex','-1'); okBox.style.outline = 'none'; okBox.focus(); } catch (err) { /* Focus is a nicety; never block the confirmation. */ }
       try {
         if (typeof gtag === 'function') {
           gtag('event', 'form_submit_success', {'event_category':'conversion','event_label':'contact_form_permit-guide'});
         }
       } catch (err) { /* Analytics must not interrupt the confirmation. */ }
       sendAutoresponder(data);
-    } else { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
-  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; alert('Please try again or call (800) 216-1005.'); }
+    } else { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
+  } catch(err) { btn.textContent='Send Message'; btn.disabled=false; ncFormError(btn); }
 }
 </script>
 
+</main>
 <footer>
   <div class="foot-top">
     <div class="foot-brand">
@@ -516,7 +542,7 @@ async function submitForm(e) {
   <div class="foot-bot">
     <span>&copy; 2026 New Cali Construction Inc. All Rights Reserved.</span>
     <span>Garage Conversions &middot; Kitchen Remodeling &middot; Room Additions &middot; Bathroom Renovation</span>
-    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.42);text-decoration:none">Privacy Policy</a>
+    <a href="/privacy-policy.html" style="color:rgba(255,255,255,.84);text-decoration:none">Privacy Policy</a>
   </div>
 </footer>
 <div class="wa-wrap">

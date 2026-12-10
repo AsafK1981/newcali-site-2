@@ -11,13 +11,13 @@ html{scroll-behavior:smooth}
 img{max-width:100%;height:auto}
 body{background:var(--white);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden}
 
-/* NAV — scoped to the site header only; other <nav> elements (breadcrumbs) must not inherit it */
+/* NAV - scoped to the site header only; other <nav> elements (breadcrumbs) must not inherit it */
 body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .nav-logo-link{text-decoration:none;display:flex;align-items:center;gap:10px}
 .nav-logo-img{height:72px;width:auto;display:block}
 .nav-logo-text{display:flex;flex-direction:column}
 .nav-logo-name{font-family:'Merriweather',serif;font-size:16px;font-weight:700;color:var(--green-dk);line-height:1.2}
-.nav-logo-sub{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.nav-logo-sub{font-size:11px;color:var(--muted);letter-spacing:.08em}
 .nav-links{display:flex;align-items:center;gap:24px;list-style:none}
 .nav-links a{color:var(--text);text-decoration:none;font-size:13px;font-weight:500;transition:color .2s}
 .nav-links a:hover{color:var(--green)}
@@ -26,7 +26,8 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 .nav-phone:hover{color:var(--green)}
 .btn-nav{background:var(--green);color:white;padding:9px 20px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;white-space:nowrap}
 .btn-nav:hover{background:var(--green-dk)}
-.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px}
+.hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px;position:relative}
+.hamburger::after{content:'';position:absolute;inset:-13px -9px}
 .hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
@@ -50,6 +51,8 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 .area-crumbs{font-size:12px;color:rgba(255,255,255,.72);margin-bottom:18px;letter-spacing:.04em}
 .area-crumbs a{color:rgba(255,255,255,.85);text-decoration:none}
 .area-crumbs a:hover{color:white;text-decoration:underline}
+.area-crumbs a{position:relative}
+.area-crumbs a::after{content:'';position:absolute;left:0;right:0;top:-11px;bottom:-11px}
 .area-hero h1{font-family:'Merriweather',serif;font-size:clamp(30px,4.6vw,52px);font-weight:700;line-height:1.2;margin-bottom:16px;text-shadow:0 2px 16px rgba(0,0,0,.45)}
 .area-hero p{font-size:17px;line-height:1.7;font-weight:300;opacity:.94;max-width:620px;margin:0 auto 28px;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .area-hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -75,7 +78,7 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 .area-intro{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
 .area-intro-img img{width:100%;height:330px;object-fit:cover;border-radius:8px;display:block}
 .area-hoods{margin-top:22px;background:var(--white);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:6px;padding:18px 20px}
-.area-hoods h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dk);font-weight:700;margin-bottom:10px}
+.area-hoods h3,.area-hoods h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green-dk);font-weight:700;margin-bottom:10px}
 .area-hoods p{font-size:13.5px;color:var(--muted);line-height:1.7}
 
 /* SERVICE CARDS */
@@ -88,7 +91,9 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 .area-svc-body p{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:16px;flex:1}
 .area-svc-lnk{font-size:12px;color:var(--green);text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;gap:5px;transition:gap .2s}
 .area-svc-lnk:hover{gap:9px}
-/* Featured service card (Fire Rebuild) — spans the grid */
+.area-svc-lnk{position:relative}
+.area-svc-lnk::after{content:'';position:absolute;left:0;right:0;top:-11px;bottom:-11px}
+/* Featured service card (Fire Rebuild) - spans the grid */
 .area-svc-card-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);background:var(--green-pale);border-top:1px solid rgba(58,125,68,.22);border-left:4px solid var(--green)}
 .area-svc-card-feature img{height:100%;min-height:210px}
 .area-svc-card-feature .area-svc-body{justify-content:center;padding:28px 30px}
@@ -106,7 +111,7 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 /* LOCAL NOTES */
 .area-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .area-note{background:var(--white);border:1px solid var(--border);border-radius:6px;padding:26px 24px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.area-note-n{font-family:'Merriweather',serif;font-size:13px;font-weight:700;color:var(--green);opacity:.55;letter-spacing:.1em;margin-bottom:12px;display:block}
+.area-note-n{font-family:'Merriweather',serif;font-size:13px;font-weight:700;color:var(--green);letter-spacing:.1em;margin-bottom:12px;display:block}
 .area-note h3{font-family:'Merriweather',serif;font-size:16.5px;font-weight:700;color:var(--green-dk);margin-bottom:10px;line-height:1.35}
 .area-note p{font-size:13.5px;color:var(--muted);line-height:1.75}
 
@@ -158,7 +163,7 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 .fg{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
 .fg label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .fg input,.fg select,.fg textarea{border:1.5px solid var(--border);background:white;color:var(--text);padding:10px 13px;font-family:'Inter',sans-serif;font-size:14px;border-radius:4px;outline:none;transition:border-color .2s;-webkit-appearance:none}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(58,125,68,.25)}
 .fg textarea{min-height:100px;resize:vertical}
 .fg select{cursor:pointer}
 .form-btn{width:100%;background:var(--green);color:white;padding:13px;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;transition:background .2s;margin-top:4px}
@@ -173,15 +178,17 @@ body > nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--whit
 .hub-card span{display:inline-block;margin-top:12px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 
 /* FOOTER */
-footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 26px}
+footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 104px}
 .foot-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
 .foot-brand h3{font-family:'Merriweather',serif;font-size:19px;font-weight:700;color:white;margin-bottom:4px}
-.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:10px}
-.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.52)}
-.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:14px;font-weight:600}
-.foot-col a{display:block;font-size:13px;color:rgba(255,255,255,.62);text-decoration:none;margin-bottom:9px;transition:color .2s}
+.foot-brand small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.74);display:block;margin-bottom:10px}
+.foot-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.78)}
+.foot-col h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:14px;font-weight:600}
+.foot-col a{display:block;font-size:13px;line-height:1.55;color:rgba(255,255,255,.84);text-decoration:none;padding:8px 0;margin-bottom:0;transition:color .2s}
 .foot-col a:hover{color:#a0d8a8}
-.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.32)}
+.foot-bot a{display:inline-block;padding:10px 8px;line-height:1.4}
+.foot-bot{align-items:center}
+.foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:rgba(255,255,255,.74)}
 
 /* FLOATING WHATSAPP */
 .wa-wrap{position:fixed;bottom:28px;right:28px;z-index:999;display:flex;align-items:center;gap:10px}
@@ -201,7 +208,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .hamburger{display:flex}
   .nav-right{display:none}
   .nav-logo-name{font-size:14px}
-  .nav-logo-sub{font-size:9px}
+  .nav-logo-sub{font-size:11px}
   .nav-logo-img{height:48px}
   .area-hero{margin-top:64px;min-height:0;padding:56px 18px}
   .area-hero p{font-size:15px}
@@ -229,7 +236,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
   .area-cta-btns a{width:100%;justify-content:center}
   .area-form-box{padding:24px 20px}
   .hub-grid{grid-template-columns:1fr;gap:12px}
-  footer{padding:36px 16px 20px}
+  footer{padding:36px 16px 100px}
   .foot-top{grid-template-columns:1fr;gap:24px}
   .foot-bot{flex-direction:column;text-align:center;gap:8px}
 }
@@ -242,6 +249,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
 
 /* ACCESSIBILITY WIDGET */
 #a11y-btn{position:fixed;bottom:18px;left:18px;z-index:9990;width:28px;height:28px;border-radius:50%;background:rgba(80,80,80,0.35);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s}
+#a11y-btn::after{content:'';position:absolute;inset:-8px}
 #a11y-btn:hover{background:rgba(80,80,80,0.6)}
 #a11y-panel{position:fixed;bottom:54px;left:18px;z-index:9989;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:14px 16px;width:190px;display:none;font-family:Inter,sans-serif}
 #a11y-panel.open{display:block}

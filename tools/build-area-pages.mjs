@@ -141,6 +141,9 @@ const CITIES = [
 
   {
     slug: 'marina-del-rey',
+    // Hand-written gallery intro (links to the two nearest Culver City projects).
+    galleryLead: `      <p class="area-lead">Explore our completed projects in nearby Culver City: a <a href="/project-townhouse-kitchen.html" style="color:var(--green);font-weight:600">townhouse kitchen remodel</a> and a <a href="/project-full-home-remodel.html" style="color:var(--green);font-weight:600">full-home renovation</a>. <a href="/portfolio.html" style="color:var(--green);font-weight:600">See the full portfolio →</a></p>
+      <p class="area-lead"><a href="#contact" style="color:var(--green);font-weight:600">Discuss your Marina del Rey project</a>. Tell us your ZIP code, which rooms you want to update, and your ideal timeline.</p>`,
     name: 'Marina del Rey',
     title: 'Remodeling Contractor in Marina del Rey | New Cali Construction',
     desc: 'Marina del Rey remodeling contractor for waterfront condos and townhomes. County permits, HOA coordination, salt-air-ready materials. Free estimate. Lic #1008892.',
@@ -579,8 +582,8 @@ const byslug = Object.fromEntries(CITIES.map(c => [c.slug, c]));
 const esc = s => String(s).replace(/&(?!#?\w+;)/g, '&amp;');
 const ld = o => JSON.stringify(o, null, 2);
 
-const HEAD_COMMON = `<meta charset="UTF-8">
-<script src="/js/lead-attribution.js" defer></script>
+const HEAD_COMMON = `<script src="/js/lead-attribution.js" defer></script>
+<meta charset="UTF-8">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <meta name="robots" content="index, follow">
@@ -1147,7 +1150,7 @@ ${city.notes.map((n, i) => `      <div class="area-note">
     <div class="area-hdr-c">
       <p class="eyebrow">Recent Work</p>
       <h2 class="area-h2">Craftsmanship you can <em>look at</em></h2>
-      <p class="area-lead">A sample of completed New Cali Construction projects across the Westside. <a href="/portfolio.html" style="color:var(--green);font-weight:600">See the full portfolio →</a></p>
+${city.galleryLead || `      <p class="area-lead">A sample of completed New Cali Construction projects across the Westside. <a href="/portfolio.html" style="color:var(--green);font-weight:600">See the full portfolio →</a></p>`}
     </div>
     <div class="area-gal">
 ${city.gallery.map(g => `      <img src="${g}" width="1200" height="800" alt="Completed remodel by New Cali Construction" loading="lazy">`).join('\n')}
@@ -1201,7 +1204,24 @@ ${WA_AND_A11Y}
 
 /* ------------------------------------------------------------- hub page - */
 
+/* Cities whose pages are built by tools/build-area-page.py (or by hand), listed on the
+ * hub so a rebuild here does not drop them. Each city page has exactly ONE builder:
+ * never add a city here that is also in CITIES, or in build-area-page.py and CITIES. */
+const HUB_EXTRA = [
+  { slug: 'palms', name: 'Palms', heroSub: 'Palms is mostly apartments, with a pocket of single-family homes in Westside Village. A remodel here is either an owner-occupied house or a rental building where tenant rules come first.' },
+  { slug: 'playa-del-rey', name: 'Playa del Rey', heroSub: 'Bluff-top houses, lagoon-side cottages and beach condos, much of it inside the coastal zone and all of it in salt air. Both facts belong in the plan before the first drawing.' },
+  { slug: 'del-rey', name: 'Del Rey', heroSub: 'Del Rey is wrapped on three sides by Culver City, and some of its houses carry a Culver City mailing address. The permit still comes from Los Angeles, and that is the first thing we check.' },
+  { slug: 'ladera-heights', name: 'Ladera Heights', heroSub: 'Most of Ladera Heights is unincorporated Los Angeles County, so the permit comes from the County, not LADBS and not Culver City. A small part is inside the City of Los Angeles. Your parcel decides which.' },
+  { slug: 'westwood', name: 'Westwood', heroSub: 'High-rise condos on Wilshire, period homes on the single-family streets, and student buildings in the North Village. Three kinds of building, each with its own approval path.' },
+  { slug: 'brentwood', name: 'Brentwood', heroSub: 'Sunset Boulevard splits Brentwood in two. North of it are canyons in a Very High Fire Hazard Severity Zone. South of it are flat streets of traditional homes. The rules change at that line.' },
+  { slug: 'cheviot-hills', name: 'Cheviot Hills', heroSub: 'Two building eras on either side of Motor Avenue: 1920s homes to the west, early-1950s houses on the old country club land to the east. Different houses, different remodels.' },
+  { slug: 'sawtelle', name: 'Sawtelle', heroSub: 'A former city of its own, now a dense pocket of the Westside where early bungalows, duplexes, condos and newer small-lot homes share the same blocks.' },
+  { slug: 'baldwin-hills', name: 'Baldwin Hills', heroSub: 'Hillside homes with pools in the Dons, view houses in Baldwin Vista, and the landmark garden apartments of Village Green. Each part of Baldwin Hills asks for a different remodel.' },
+  { slug: 'manhattan-beach', name: 'Manhattan Beach', heroSub: 'Manhattan Beach is its own city with its own building department, and its neighborhoods differ sharply: walk streets by the sand, larger lots in the Tree Section, view homes on the Hill.' },
+];
+
 function hubPage() {
+  const HUB = CITIES.concat(HUB_EXTRA);
   const url = `${SITE}/areas/`;
   const title = 'Service Areas | New Cali Construction - Westside Los Angeles';
   const desc = 'New Cali Construction remodels homes across Culver City and the Westside of LA. Find your city: permits, housing stock, and what a remodel there involves.';
@@ -1212,7 +1232,7 @@ function hubPage() {
     name: 'Service Areas',
     url,
     description: desc,
-    hasPart: CITIES.map(c => ({
+    hasPart: HUB.map(c => ({
       '@type': 'WebPage',
       name: `Remodeling Contractor in ${c.name}`,
       url: `${SITE}/areas/${c.slug}/`
@@ -1285,7 +1305,7 @@ ${TRUST}
       <p class="area-lead">A remodel in Malibu and a remodel in Hawthorne have almost nothing in common once you get past the tile. These pages cover what changes: who issues the permit, what the houses are built like, and what we plan for before day one.</p>
     </div>
     <div class="hub-grid">
-${CITIES.map(c => `      <a class="hub-card" href="/areas/${c.slug}/">
+${HUB.map(c => `      <a class="hub-card" href="/areas/${c.slug}/">
         <h3>${esc(c.name)}</h3>
         <p>${esc(c.heroSub)}</p>
         <span>View ${esc(c.name)} →</span>

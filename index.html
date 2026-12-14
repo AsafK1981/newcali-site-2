@@ -421,6 +421,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .about-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .about p{font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:16px;font-weight:300}
 .about-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.about-acts .btn-green{background:var(--green);border-color:var(--green);backdrop-filter:none}
+.about-acts .btn-green:hover{background:var(--green-dk)}
 
 /* PHOTO GRID */
 .photo-grid{display:flex;flex-direction:column;gap:6px;border-radius:6px;overflow:hidden}
@@ -625,6 +627,8 @@ a.area-tag:hover{background:var(--green);border-color:var(--green);color:white}
 .cdet-ico{width:44px;height:44px;border-radius:12px;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(58,125,68,.35)}
 .cdet-txt span{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .cdet-txt a,.cdet-txt p{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:color .2s}
+.cdet-txt a{position:relative}
+.cdet-txt a::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
 .cdet-txt a:hover{color:var(--green)}
 .social-row{display:flex;gap:10px;margin-top:20px;align-items:center}
 .social-row a{border:none;outline:none}

@@ -79,6 +79,7 @@ CITIES = {}
 
 # ---------------------------------------------------------------- Santa Monica
 CITIES['santa-monica'] = dict(
+    YELP='santa-monica',
     CITY='Santa Monica',
     TITLE='Remodeling Contractor in Santa Monica, CA | New Cali',
     META_DESC='Santa Monica remodeling contractor. Kitchens, baths, ADUs and whole-home renovations permitted through Santa Monica Building & Safety, not LADBS. Lic #1008892.',
@@ -103,7 +104,7 @@ CITIES['santa-monica'] = dict(
     PERMIT_LEAD="Santa Monica is not part of the City of Los Angeles for permitting purposes. Your remodel is reviewed, permitted and inspected by Santa Monica's own Building and Safety Division within the Community Development Department, under the Santa Monica Municipal Code. Expect a more thorough review than you would get one city over, and budget the schedule for it rather than being surprised by it.",
     PERMIT_BULLETS=bullets([
         ('City of Santa Monica permits and inspections,', 'not LADBS, for structural, plumbing, electrical and mechanical work. Pulled in our name under License #1008892, never in yours.'),
-        ('Santa Monica adds its own ADU requirements', 'on top of California state ADU law, so what is allowed here does not match what is allowed in the City of LA. We verify your specific parcel against the current rules before design money is spent.'),
+        ('Santa Monica adds its own ADU requirements', 'on top of California state ADU law, so what is allowed here does not match what is allowed in the City of LA. We verify your specific parcel against the current rules before design money is invested.'),
         ('Green building and energy requirements are enforced tightly here,', 'so insulation, glazing, electrification and Title 24 compliance need to be in the scope from the start rather than value-engineered in at the end.'),
         ('Rent-controlled and previously tenanted units carry real restrictions.', "We confirm a unit's status with the city before scoping, and we will tell you when a project needs a lawyer rather than a contractor."),
         ('Pre-1978 homes require lead-safe work practices,', 'which covers most of Ocean Park and the older Pico-district blocks. We test rather than assume before demolition or sanding begins.'),
@@ -132,6 +133,7 @@ CITIES['santa-monica'] = dict(
 
 # ---------------------------------------------------------------------- Venice
 CITIES['venice'] = dict(
+    YELP='venice',
     CITY='Venice',
     TITLE='Remodeling Contractor in Venice, CA | New Cali Construction',
     META_DESC='Venice remodeling contractor. Kitchens, baths, ADUs and whole-home work inside the coastal zone, where a permit needs coastal clearance first. Lic #1008892.',
@@ -149,7 +151,7 @@ CITIES['venice'] = dict(
     HOODS='The walk streets, the Venice canals, Oakwood, Milwood, the Oxford Triangle, Marina Peninsula, and the blocks either side of Abbot Kinney.',
     SVC1='Small beach-bungalow kitchens reworked for real storage and light, and open-plan kitchens in rebuilt Venice homes where the kitchen is the main room.',
     SVC2='Guest baths and primary suites on tight footprints, with the waterproofing assembly detailed properly for a house that lives in salt air.',
-    SVC3='Garage conversions and detached ADUs in Venice, planned around coastal clearance, parking replacement and lot coverage before design money is spent.',
+    SVC3='Garage conversions and detached ADUs in Venice, planned around coastal clearance, parking replacement and lot coverage before design money is invested.',
     SVC4='Whole-house renovations of Venice bungalows and canal-adjacent homes: foundation and structural work, full systems, and finishes chosen for coastal conditions.',
     SVC5_TITLE='Coastal Zone Clearance',
     SVC5='This is the piece that sinks Venice schedules. Before LADBS issues a demolition, grading or building permit for a Venice coastal project, the project has to clear the Venice Coastal Zone Specific Plan track through City Planning, and larger projects can go to the California Coastal Commission on top of that. We identify which track your project is on at the estimate stage and put the honest timeline in writing, rather than quoting you a start date that assumes it does not exist.',
@@ -179,7 +181,7 @@ CITIES['venice'] = dict(
         ('How much does a remodel cost in Venice?',
          'A guest bathroom generally runs $15,000 to $35,000 and a full kitchen typically lands between $40,000 and $120,000, but Venice carries two cost drivers that inland projects do not. The first is approvals: coastal clearance takes time, and time on a construction project is money. The second is the site itself, since narrow lots, walk streets and no alley access make shoring, protection and material handling into real line items. Both go into the written scope before you sign.'),
         ('Can I build an ADU in Venice?',
-         'Often yes, but the coastal zone adds a layer that inland ADU projects do not have, and parking, lot coverage and the coastal clearance all interact. Garage conversions in particular need care, because the garage may be doing work in the parking calculation that you cannot simply remove. We check your parcel against both the ADU rules and the coastal track before you spend anything on design, because in Venice the honest answer is genuinely property-specific.'),
+         'Often yes, but the coastal zone adds a layer that inland ADU projects do not have, and parking, lot coverage and the coastal clearance all interact. Garage conversions in particular need care, because the garage may be doing work in the parking calculation that you cannot simply remove. We check your parcel against both the ADU rules and the coastal track before you invest anything in design, because in Venice the honest answer is genuinely property-specific.'),
     ],
 )
 
@@ -270,7 +272,7 @@ CITIES['playa-del-rey'] = dict(
     HOODS='Lower Playa del Rey around Del Rey Lagoon, the Jungle, the Culver Boulevard and Pershing Drive corridors, the Del Rey Hills on the bluffs, and the condo buildings along Vista del Mar. ZIP code 90293.',
     SVC1='Beach-condo kitchens reworked inside fixed plumbing, and bluff-home kitchens opened toward the view, with hardware and appliances chosen for salt air.',
     SVC2='Bathrooms in beach cottages, condos and bluff houses, with waterproofing and ventilation detailed for a damp, salty marine layer.',
-    SVC3='Garage conversions and detached ADUs where the lot and the coastal rules allow them. We check coastal zone status and lot constraints before design money is spent.',
+    SVC3='Garage conversions and detached ADUs where the lot and the coastal rules allow them. We check coastal zone status and lot constraints before design money is invested.',
     SVC4='Whole-house renovations of Del Rey Hills homes and lagoon-side houses: structure, systems, windows and exterior finishes specified for the coast.',
     SVC5_TITLE='Coastal Zone and Condo Work',
     SVC5="Many Playa del Rey projects need coastal clearance through Los Angeles City Planning before LADBS issues a permit, and condo projects need the association's approval as well. We identify both tracks at the estimate, prepare the HOA package, and put the honest sequence in writing rather than a start date that ignores them.",
@@ -508,7 +510,7 @@ CITIES['brentwood'] = dict(
         ('Who issues building permits in Brentwood?',
          'The City of Los Angeles, through LADBS. Brentwood is a Los Angeles neighborhood in ZIP code 90049, not part of the separate City of Santa Monica next door. New Cali Construction pulls permits and schedules inspections under License #1008892.'),
         ('Can I build an ADU in Brentwood?',
-         'On many flat lots south of Sunset, yes, under California ADU law as applied by the City of Los Angeles. North of Sunset, fire-zone, hillside and street-access rules can limit or block an ADU, depending on the parcel. We check your lot before you spend anything on design.'),
+         'On many flat lots south of Sunset, yes, under California ADU law as applied by the City of Los Angeles. North of Sunset, fire-zone, hillside and street-access rules can limit or block an ADU, depending on the parcel. We check your lot before you invest anything in design.'),
         ('How much does a Brentwood remodel cost?',
          'A guest bathroom generally runs $15,000 to $35,000 and a full kitchen between $40,000 and $120,000, with whole-house work in the higher tiers. Hillside access, fire-zone materials and the finish level of the house are the main cost drivers here, and all three are itemized in the scope before you sign.'),
     ],
@@ -707,7 +709,7 @@ CITIES['manhattan-beach'] = dict(
         ('Pre-1978 homes require lead-safe work practices.', 'Most remaining original houses predate that line. We test before demolition or sanding begins.'),
     ]),
     N1_H='Your remodel is compared to new construction',
-    N1_P='Many Manhattan Beach streets already have new homes on them, so every future buyer will judge a remodel against them. We spend where it shows and where it protects value, and we tell you when a remodel cannot close that gap and a different plan makes more sense.',
+    N1_P='Many Manhattan Beach streets already have new homes on them, so every future buyer will judge a remodel against them. We invest where it shows and where it protects value, and we tell you when a remodel cannot close that gap and a different plan makes more sense.',
     N2_H='Walk streets limit access',
     N2_P='Sand Section houses on walk streets have no vehicle frontage, so material is carried in by hand or staged from the rear alley where there is one. That labor is a real line item, and it belongs in the written scope rather than a change order.',
     N3_H='Salt air and sand',
@@ -762,6 +764,8 @@ def area_served(d):
 def render(slug):
     d = dict(CITIES[slug])
     faq = d.pop('FAQ')
+    # Yelp listing in the schema sameAs: the head office listing unless the page set its own.
+    yelp = d.pop('YELP', 'culver-city')
     d['AREA_SERVED_LD'], d['SVC_AREA_SERVED_LD'] = area_served(d)
     # The stock photos are not from this city. Pages without a verified local
     # job list (LOCAL_WORK=False) must not caption them as local work.
@@ -788,6 +792,8 @@ def render(slug):
     keys = sorted([k for k in d if k != 'CITY'], key=len, reverse=True) + ['CITY']
     for k in keys:
         html = html.replace('{{%s}}' % k, d[k])
+    html = html.replace('yelp.com/biz/new-cali-construction-culver-city',
+                        'yelp.com/biz/new-cali-construction-%s' % yelp)
 
     # Metadata length is a correctness property of the page, not a style choice.
     # A previous pass fixed these in the HTML but not here, and the next
@@ -834,8 +840,17 @@ def render(slug):
     print('areas/%s/index.html  %d bytes  %d JSON-LD blocks OK' % (slug, len(html), len(blocks)))
 
 
+def _mjs_owned():
+    """Slugs built by tools/build-area-pages.mjs. Each city page has exactly one builder."""
+    src = io.open(os.path.join(ROOT, 'tools', 'build-area-pages.mjs'), encoding='utf-8').read()
+    return set(re.findall(r"^\s+slug: '([a-z-]+)'", src, re.M))
+
+
 if __name__ == '__main__':
     targets = sys.argv[1:] or sorted(CITIES)
+    clash = sorted(set(CITIES) & _mjs_owned())
+    if clash:
+        raise SystemExit('also built by build-area-pages.mjs, keep each city in one builder: %s' % ', '.join(clash))
     for s in targets:
         if s not in CITIES:
             raise SystemExit('unknown city: %s (have: %s)' % (s, ', '.join(sorted(CITIES))))

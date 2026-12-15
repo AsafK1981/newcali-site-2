@@ -41,7 +41,7 @@ const server = http.createServer((req, res) => {
       const page = await context.newPage();
       await page.route('**/*', route => {
         const request = route.request();
-        if (!request.url().startsWith(base + '/') || ['image', 'media', 'font'].includes(request.resourceType()) || (options.missingHelper && request.url().endsWith('/js/lead-attribution.js'))) return route.abort();
+        if (!request.url().startsWith(base + '/') || ['image', 'media', 'font'].includes(request.resourceType()) || request.url().includes('/js/vendor/') || (options.missingHelper && request.url().endsWith('/js/lead-attribution.js'))) return route.abort();
         return route.continue();
       });
       await page.addInitScript(({ storage, key, tampered }) => {

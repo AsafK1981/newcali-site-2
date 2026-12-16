@@ -362,6 +362,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .nav-phone:hover{color:var(--green)}
 .btn-nav{background:var(--green);color:white;padding:9px 20px;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s;white-space:nowrap}
 .btn-nav:hover{background:var(--green-dk)}
+.nav-phone,.btn-nav{position:relative}
+.nav-phone::after{content:'';position:absolute;inset:-10px 0}
+.btn-nav::after{content:'';position:absolute;inset:-4px 0}
 .hamburger{display:none;flex-direction:column;justify-content:space-between;width:26px;height:18px;background:none;border:none;cursor:pointer;padding:0;margin-left:12px;position:relative}
 .hamburger::after{content:'';position:absolute;inset:-13px -9px}
 .hamburger span{display:block;width:100%;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
@@ -421,6 +424,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .about-in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
 .about p{font-size:15px;line-height:1.8;color:var(--muted);margin-bottom:16px;font-weight:300}
 .about-acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.about-acts .btn-green{background:var(--green);border-color:var(--green);backdrop-filter:none}
+.about-acts .btn-green:hover{background:var(--green-dk)}
 
 /* PHOTO GRID */
 .photo-grid{display:flex;flex-direction:column;gap:6px;border-radius:6px;overflow:hidden}
@@ -625,6 +630,8 @@ a.area-tag:hover{background:var(--green);border-color:var(--green);color:white}
 .cdet-ico{width:44px;height:44px;border-radius:12px;background:var(--green);color:white;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(58,125,68,.35)}
 .cdet-txt span{display:block;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
 .cdet-txt a,.cdet-txt p{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;transition:color .2s}
+.cdet-txt a{position:relative}
+.cdet-txt a::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
 .cdet-txt a:hover{color:var(--green)}
 .social-row{display:flex;gap:10px;margin-top:20px;align-items:center}
 .social-row a{border:none;outline:none}
@@ -1111,7 +1118,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <script src="/js/site-events.js"></script>
 <!-- EmailJS SDK -->
-<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" onload="if(window.emailjs)emailjs.init('XaRbQXuY4FSpEz0aE')"></script>
+<script defer src="/js/vendor/emailjs-4.4.1.min.js" onload="if(window.emailjs)emailjs.init('XaRbQXuY4FSpEz0aE')"></script>
 <!-- GA conversion event tracking (phone, WhatsApp, mid-CTA clicks) -->
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -1992,7 +1999,7 @@ document.addEventListener('click', function(e){
   </div>
 </section>
 <script>/* Duplicate testimonial cards at runtime for seamless CSS loop (kept out of HTML to save weight) */
-(function(){var c=document.querySelector('.testi-carousel');if(!c)return;Array.prototype.slice.call(c.children).forEach(function(n){c.appendChild(n.cloneNode(true));});})();
+(function(){var c=document.querySelector('.testi-carousel');if(!c)return;Array.prototype.slice.call(c.children).forEach(function(n){var k=n.cloneNode(true);k.setAttribute('aria-hidden','true');k.querySelectorAll('a,button').forEach(function(x){x.tabIndex=-1;});c.appendChild(k);});})();
 </script>
 
 
@@ -2139,6 +2146,12 @@ document.addEventListener('click', function(e){
 .cc-track-r2 .cc-inner{animation:ccScroll2 65s linear infinite;}
 .cc-track-r1:hover .cc-inner,.cc-track-r2:hover .cc-inner,.cc-track:focus-within .cc-inner{animation-play-state:paused;}
 .cc-card:focus-visible{outline:3px solid #7dd98a;outline-offset:3px;z-index:10;}
+.ba-slider:focus-visible,.thumb:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* Visitors who ask their device for less motion: moving strips stand still and scroll by hand. */
+@media (prefers-reduced-motion:reduce){
+  .proof-ticker-inner,.testi-carousel,.cc-inner,.wa-float,.wa-float::before,.ba-handle,.wa-label-box span{animation:none!important}
+  .proof-ticker,.testi-carousel-wrap,.cc-track{overflow-x:auto!important}
+}
 @keyframes ccScroll1{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes ccScroll2{0%{transform:translateX(-50%)}100%{transform:translateX(0)}}
 .cc-card{
@@ -2430,7 +2443,8 @@ document.addEventListener('click', function(e){
 
 <script>
 /* Before/After Sliders */
-function initBA(wId,cId,bId,dId){
+var ncCalm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function initBA(wId,cId,bId,dId,label){
   var wrap=document.getElementById(wId),clip=document.getElementById(cId),
       bImg=document.getElementById(bId),div=document.getElementById(dId);
   var dragging=false,pct=0.25,animated=false;
@@ -2440,6 +2454,7 @@ function initBA(wId,cId,bId,dId){
     clip.style.width=(pct*100)+'%';
     bImg.style.width=wrap.offsetWidth+'px';
     div.style.left=(pct*100)+'%';
+    wrap.setAttribute('aria-valuenow',Math.round(pct*100));
   }
 
   function getX(e){return e.touches?e.touches[0].clientX:e.clientX}
@@ -2457,12 +2472,24 @@ function initBA(wId,cId,bId,dId){
   window.addEventListener('touchend',function(){dragging=false;});
   window.addEventListener('resize',function(){apply(pct);});
 
+  /* Keyboard and screen readers: the photo pair is a slider moved with the arrow keys. */
+  wrap.setAttribute('role','slider');
+  wrap.setAttribute('tabindex','0');
+  wrap.setAttribute('aria-label',label);
+  wrap.setAttribute('aria-valuemin','2');
+  wrap.setAttribute('aria-valuemax','98');
+  wrap.addEventListener('keydown',function(e){
+    var to={ArrowLeft:pct-.05,ArrowDown:pct-.05,ArrowRight:pct+.05,ArrowUp:pct+.05,Home:0,End:1}[e.key];
+    if(to===undefined)return;
+    e.preventDefault();animated=true;apply(to);
+  });
+
   apply(0.25);
-  setTimeout(function(){apply(0.25);},400);
+  setTimeout(function(){if(!animated)apply(0.25);},400);
 
   // Auto-demo animation: slide right then back to 25%, repeat once
   function runDemo(){
-    if(animated) return;
+    if(animated||ncCalm) return;
     var start=0.25, end=0.72;
     var duration=900, steps=60, step=0;
     var interval=setInterval(function(){
@@ -2498,8 +2525,8 @@ function initBA(wId,cId,bId,dId){
   },{threshold:0.5});
   observer.observe(wrap);
 }
-initBA('sl1','sl1c','sl1b','sl1d');
-initBA('sl2','sl2c','sl2b','sl2d');
+initBA('sl1','sl1c','sl1b','sl1d','Kitchen before and after');
+initBA('sl2','sl2c','sl2b','sl2d','ADU before and after');
 
 /* Photo grid swap */
 document.addEventListener('DOMContentLoaded',function(){
@@ -2507,10 +2534,15 @@ document.addEventListener('DOMContentLoaded',function(){
   var thumbs=document.querySelectorAll('.thumb');
   if(!main||!thumbs.length)return;
   thumbs.forEach(function(thumb){
+    function name(){thumb.setAttribute('aria-label','Show larger: '+thumb.alt);}
+    thumb.setAttribute('role','button');thumb.tabIndex=0;name();
     thumb.addEventListener('click',function(){
       var tmpSrc=main.src,tmpAlt=main.alt;
       main.src=thumb.src;main.alt=thumb.alt;
-      thumb.src=tmpSrc;thumb.alt=tmpAlt;
+      thumb.src=tmpSrc;thumb.alt=tmpAlt;name();
+    });
+    thumb.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();thumb.click();}
     });
   });
 });
@@ -2626,7 +2658,7 @@ async function submitForm(e) {
 /* ── Hero parallax ── */
 window.addEventListener('scroll', function() {
   var video = document.querySelector('.hero video, .hero img');
-  if (!video) return;
+  if (!video || ncCalm) return;
   var scrolled = window.pageYOffset;
   video.style.transform = 'translateY(' + (scrolled * 0.4) + 'px) scale(1.1)';
 }, {passive: true});
@@ -2765,12 +2797,12 @@ async function submitExit(e) {
   /* Load Swiper CSS */
   var link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+  link.href = '/js/vendor/swiper-11.2.10.min.css';
   document.head.appendChild(link);
 
   /* Load Swiper JS then init */
   var script = document.createElement('script');
-  script.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+  script.src = '/js/vendor/swiper-11.2.10.min.js';
   script.onload = function() {
     var wrap     = document.querySelector('.testi-carousel-wrap');
     var carousel = document.querySelector('.testi-carousel');
@@ -2823,7 +2855,7 @@ async function submitExit(e) {
       grabCursor    : true,
       speed         : 900,
       cssEase       : 'ease-in-out',
-      autoplay      : {
+      autoplay      : ncCalm ? false : {
         delay               : 3500,
         disableOnInteraction: false,
       },
@@ -2840,7 +2872,7 @@ async function submitExit(e) {
   /* Load Swiper CSS */
   var link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css';
+  link.href = '/js/vendor/swiper-11.2.10.min.css';
   document.head.appendChild(link);
 
   function initCrewSwiper() {
@@ -2894,7 +2926,7 @@ async function submitExit(e) {
       grabCursor    : true,
       speed         : 900,
       cssEase       : 'ease-in-out',
-      autoplay      : {
+      autoplay      : ncCalm ? false : {
         delay               : 2500,
         disableOnInteraction: false,
       },
@@ -2906,7 +2938,7 @@ async function submitExit(e) {
     initCrewSwiper();
   } else {
     var script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js';
+    script.src = '/js/vendor/swiper-11.2.10.min.js';
     script.onload = initCrewSwiper;
     document.body.appendChild(script);
   }
@@ -2948,9 +2980,9 @@ if ('ontouchstart' in window) {
 
 <!-- Accessibility Widget -->
 <style>
-#a11y-btn{position:fixed;bottom:18px;left:18px;z-index:9990;width:28px;height:28px;border-radius:50%;background:rgba(80,80,80,0.35);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s;}
+#a11y-btn{position:fixed;bottom:18px;left:18px;z-index:9990;width:28px;height:28px;border-radius:50%;background:rgba(80,80,80,0.8);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s;}
 #a11y-btn::after{content:'';position:absolute;inset:-8px}
-#a11y-btn:hover{background:rgba(80,80,80,0.6);}
+#a11y-btn:hover{background:rgba(50,50,50,0.95);}
 #a11y-panel{position:fixed;bottom:54px;left:18px;z-index:9989;background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.18);padding:14px 16px;width:190px;display:none;font-family:Inter,sans-serif;}
 #a11y-panel.open{display:block;}
 #a11y-panel h4{font-size:11px;font-weight:700;color:#555;margin:0 0 10px;text-transform:uppercase;letter-spacing:.06em;}
@@ -2959,13 +2991,14 @@ if ('ontouchstart' in window) {
 .a11y-toggle{position:relative;width:34px;height:18px;cursor:pointer;}
 .a11y-toggle input{opacity:0;width:0;height:0;position:absolute;}
 .a11y-slider{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s;}
+.a11y-toggle::after{content:'';position:absolute;inset:-9px}
 .a11y-slider:before{content:'';position:absolute;height:12px;width:12px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s;}
 .a11y-toggle input:checked+.a11y-slider{background:#2e7d32;}
 .a11y-toggle input:checked+.a11y-slider:before{transform:translateX(16px);}
 .a11y-size-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
 .a11y-size-row>span{font-size:12px;color:#444;}
 .a11y-size-btns{display:flex;gap:4px;}
-.a11y-size-btn{width:24px;height:24px;border:1px solid #ddd;background:#f5f5f5;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700;color:#444;display:flex;align-items:center;justify-content:center;line-height:1;}
+.a11y-size-btn{width:36px;height:36px;border:1px solid #ddd;background:#f5f5f5;border-radius:4px;cursor:pointer;font-size:11px;font-weight:700;color:#444;display:flex;align-items:center;justify-content:center;line-height:1;}
 .a11y-size-btn:hover{background:#e0e0e0;}
 </style>
 <button id="a11y-btn" aria-label="Accessibility options" onclick="toggleA11y()">
@@ -2993,35 +3026,7 @@ if ('ontouchstart' in window) {
     <label class="a11y-toggle"><input type="checkbox" id="a11y-gray" onchange="a11yFilter()"><span class="a11y-slider"></span></label>
   </div>
 </div>
-<script>
-(function(){
-  var panelOpen=false,fs=0;
-  window.toggleA11y=function(){
-    panelOpen=!panelOpen;
-    document.getElementById('a11y-panel').classList.toggle('open',panelOpen);
-  };
-  document.addEventListener('click',function(e){
-    if(panelOpen&&!document.getElementById('a11y-panel').contains(e.target)&&e.target.id!=='a11y-btn'){
-      panelOpen=false;document.getElementById('a11y-panel').classList.remove('open');
-    }
-  });
-  window.a11ySize=function(d){
-    fs=Math.max(-3,Math.min(5,fs+d));
-    document.documentElement.style.fontSize=(100+fs*10)+'%';
-  };
-  window.a11yFilter=function(){
-    var f=[];
-    if(document.getElementById('a11y-contrast').checked)f.push('contrast(1.6)');
-    if(document.getElementById('a11y-gray').checked)f.push('grayscale(100%)');
-    document.documentElement.style.filter=f.join(' ');
-  };
-  window.a11yLinks=function(el){
-    var s=document.getElementById('a11y-links-style');
-    if(!s){s=document.createElement('style');s.id='a11y-links-style';document.head.appendChild(s);}
-    s.textContent=el.checked?'a{text-decoration:underline!important;}':'';
-  };
-})();
-</script>
+<script src="/js/accessibility.js" defer></script>
 <script>
 /* The office address is assembled here so it never sits in the page source. */
 (function(){

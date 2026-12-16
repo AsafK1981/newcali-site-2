@@ -143,7 +143,7 @@ const body = `<section class="svc-hero" style="background-image:url('images/home
   <div class="svc-gallery">
     <h2>We Build Structure, Not Just Finishes</h2>
     <div class="svc-gallery-grid">
-      <img width="1600" height="1200" src="images/home-remodel/home-remodel-8.jpg" alt="Structural framing on a New Cali Construction build">
+      <img fetchpriority="high" width="1600" height="1200" src="images/home-remodel/home-remodel-8.jpg" alt="Structural framing on a New Cali Construction build">
 <img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-10.jpg" alt="Framing and structural work by New Cali Construction">
 <img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-6.jpg" alt="Interior construction in progress by New Cali Construction">
 <img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-1.jpg" alt="Completed home by New Cali Construction">
@@ -311,7 +311,7 @@ function replaceBetween(src, startMarker, endMarker, replacement, label) {
 let out = SRC;
 
 // 1. head metadata (title .. twitter:description block)
-out = replaceBetween(out, '<title>', '<link href="https://fonts.googleapis.com', head + '\n', 'head meta');
+out = replaceBetween(out, '<title>', '<link rel="preconnect" href="https://fonts.googleapis.com"', head + '\n', 'head meta');
 
 // 2. breadcrumb + business + FAQ JSON-LD -> keep the LocalBusiness block, swap the other two
 const ldBlocks = [...out.matchAll(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/g)];

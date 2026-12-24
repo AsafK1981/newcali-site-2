@@ -10,6 +10,7 @@
  */
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -143,10 +144,10 @@ const body = `<section class="svc-hero" style="background-image:url('images/home
   <div class="svc-gallery">
     <h2>We Build Structure, Not Just Finishes</h2>
     <div class="svc-gallery-grid">
-      <img fetchpriority="high" width="1600" height="1200" src="images/home-remodel/home-remodel-8.jpg" alt="Structural framing on a New Cali Construction build">
-<img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-10.jpg" alt="Framing and structural work by New Cali Construction">
-<img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-6.jpg" alt="Interior construction in progress by New Cali Construction">
-<img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-1.jpg" alt="Completed home by New Cali Construction">
+      <img fetchpriority="high" width="1600" height="1200" src="images/home-remodel/home-remodel-8.jpg" sizes="(max-width: 960px) 100vw, (max-width: 1080px) 940px, 500px" alt="Structural framing on a New Cali Construction build">
+<img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-10.jpg" sizes="(max-width: 960px) 100vw, (max-width: 1080px) 940px, 500px" alt="Framing and structural work by New Cali Construction">
+<img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-6.jpg" sizes="(max-width: 960px) 100vw, (max-width: 1080px) 940px, 500px" alt="Interior construction in progress by New Cali Construction">
+<img width="1600" height="1200" loading="lazy" src="images/home-remodel/home-remodel-1.jpg" sizes="(max-width: 960px) 100vw, (max-width: 1080px) 940px, 500px" alt="Completed home by New Cali Construction">
     </div>
   </div>
 
@@ -336,4 +337,9 @@ if (!out.includes('<a href="fire-rebuild.html">')) {
 out = out.replace("'event_label':'contact_form'", "'event_label':'contact_form_fire_rebuild'");
 
 writeFileSync(join(ROOT, 'fire-rebuild.html'), out, 'utf8');
+
+/* Phones get the 600px / 1200px photo copies: add srcset to every <img> that has
+   sizes. Same step as running tools/responsive-images.py by hand. */
+execFileSync(process.platform === 'win32' ? 'python' : 'python3',
+  [join(ROOT, 'tools', 'responsive-images.py'), join(ROOT, 'fire-rebuild.html')], { stdio: 'inherit' });
 console.log('wrote fire-rebuild.html');

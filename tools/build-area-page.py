@@ -832,12 +832,23 @@ def render(slug):
     if not os.path.isdir(out_dir):
         os.makedirs(out_dir)
     out = os.path.join(out_dir, 'index.html')
+    html = _responsive_images().add_srcset(html)
     io.open(out, 'w', encoding='utf-8', newline='').write(html)
 
     blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
     for b in blocks:
         json.loads(b)  # raises on malformed schema
     print('areas/%s/index.html  %d bytes  %d JSON-LD blocks OK' % (slug, len(html), len(blocks)))
+
+
+def _responsive_images():
+    """tools/responsive-images.py: srcset for photos that carry a sizes attribute."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        'responsive_images', os.path.join(ROOT, 'tools', 'responsive-images.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def _mjs_owned():

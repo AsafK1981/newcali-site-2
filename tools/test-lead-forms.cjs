@@ -197,7 +197,7 @@ const server = http.createServer((req, res) => {
     // Generate only in a temporary sandbox. Never rewrite checked-in marketing copy.
     const generated = fs.mkdtempSync(path.join(os.tmpdir(), 'newcali-leads-'));
     fs.mkdirSync(path.join(generated, 'tools'));
-    for (const name of ['build-area-pages.mjs', 'build-fire-rebuild-page.mjs', 'area-template.html', 'build-area-page.py']) fs.copyFileSync(path.join(ROOT, 'tools', name), path.join(generated, 'tools', name));
+    for (const name of ['build-area-pages.mjs', 'build-fire-rebuild-page.mjs', 'area-template.html', 'build-area-page.py', 'responsive-images.py']) fs.copyFileSync(path.join(ROOT, 'tools', name), path.join(generated, 'tools', name));
     fs.copyFileSync(path.join(ROOT, 'kitchen.html'), path.join(generated, 'kitchen.html'));
     for (const name of ['build-area-pages.mjs', 'build-fire-rebuild-page.mjs']) execFileSync(process.execPath, [path.join(generated, 'tools', name)], { stdio: 'pipe' });
     const generatedPages = ['fire-rebuild.html', 'areas/index.html', ...fs.readdirSync(path.join(generated, 'areas')).filter(s => s !== 'index.html').map(s => 'areas/' + s + '/index.html')];

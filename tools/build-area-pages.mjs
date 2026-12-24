@@ -10,6 +10,7 @@
  */
 
 import { writeFileSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -1012,7 +1013,7 @@ ${city.intro.map(p => `        <p class="area-lead">${esc(p)}</p>`).join('\n')}
         <a href="#contact" class="btn-green" style="margin-top:10px">Get a Free Estimate →</a>
       </div>
       <div class="area-intro-img">
-        <img src="${city.introImg}" width="1200" height="800" alt="Remodeling work by New Cali Construction" loading="lazy">
+        <img src="${city.introImg}" sizes="(max-width: 1080px) 100vw, 600px" width="1200" height="800" alt="Remodeling work by New Cali Construction" loading="lazy">
         <div class="area-hoods">
           <h3>Where we work in ${esc(city.name)}</h3>
           <p>${esc(city.hoods)}</p>
@@ -1047,7 +1048,7 @@ ${city.special.cards.map(c => `      <div class="area-note area-note-special">
     </div>
     <div class="area-svc-grid">
 ${SERVICES.map(s => `      <div class="area-svc-card${s.feature ? ' area-svc-card-feature' : ''}">
-        <img src="${s.img}" width="1200" height="800" alt="${s.label} by New Cali Construction" loading="lazy">
+        <img src="${s.img}" sizes="(max-width: 1080px) 100vw, 600px" width="1200" height="800" alt="${s.label} by New Cali Construction" loading="lazy">
         <div class="area-svc-body">
           <h3>${s.label} in ${esc(city.name)}</h3>
           <p>${esc(city.services[s.key] || s.defaultLine)}</p>
@@ -1125,7 +1126,7 @@ ${city.notes.map((n, i) => `      <div class="area-note">
 ${city.galleryLead || `      <p class="area-lead">A sample of completed New Cali Construction projects across the Westside. <a href="/portfolio.html" style="color:var(--green);font-weight:600">See the full portfolio →</a></p>`}
     </div>
     <div class="area-gal">
-${city.gallery.map(g => `      <img src="${g}" width="1200" height="800" alt="Completed remodel by New Cali Construction" loading="lazy">`).join('\n')}
+${city.gallery.map(g => `      <img src="${g}" sizes="(max-width: 1080px) 50vw, 540px" width="1200" height="800" alt="Completed remodel by New Cali Construction" loading="lazy">`).join('\n')}
     </div>
   </div>
 </section>
@@ -1295,7 +1296,7 @@ ${HUB.map(c => `      <a class="hub-card" href="/areas/${c.slug}/">
     </div>
     <div class="area-svc-grid">
 ${SERVICES.map(s => `      <div class="area-svc-card${s.feature ? ' area-svc-card-feature' : ''}">
-        <img src="${s.img}" width="1200" height="800" alt="${s.label} by New Cali Construction" loading="lazy">
+        <img src="${s.img}" sizes="(max-width: 1080px) 100vw, 600px" width="1200" height="800" alt="${s.label} by New Cali Construction" loading="lazy">
         <div class="area-svc-body">
           <h3>${s.label}</h3>
           <p>${s.defaultLine || 'Licensed, permitted work with a written line-item scope, a locked price and weekly photo updates from demolition to final inspection.'}</p>
@@ -1330,8 +1331,10 @@ ${WA_AND_A11Y}
 
 /* ------------------------------------------------------------------ write - */
 
+const written = [];
 function write(relPath, contents) {
   const full = join(ROOT, relPath);
+  written.push(full);
   mkdirSync(dirname(full), { recursive: true });
   writeFileSync(full, contents, 'utf8');
   console.log('wrote', relPath);
@@ -1342,3 +1345,9 @@ for (const city of CITIES) {
   write(`areas/${city.slug}/index.html`, cityPage(city));
 }
 console.log(`\n${CITIES.length} city pages + hub built.`);
+
+/* Phones get the 600px / 1200px photo copies: add srcset to every <img> that has
+   sizes. Same step as running tools/responsive-images.py by hand. */
+execFileSync(process.platform === 'win32' ? 'python' : 'python3',
+  [join(ROOT, 'tools', 'responsive-images.py'), ...written], { stdio: 'inherit' });
+

@@ -1229,7 +1229,7 @@ document.addEventListener('click', function(e){
 
 <!-- HERO -->
 <section class="hero">
-  <video autoplay muted loop playsinline poster="images/home/hero-kitchen.jpg" src="kitchen.mp4"></video>
+  <video class="hero-vid" muted loop playsinline preload="none" poster="images/home/hero-kitchen.jpg" data-src="kitchen.mp4"></video>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-stars">★★★★★</div>
@@ -1562,7 +1562,7 @@ document.addEventListener('click', function(e){
       </div>
     </div>
     <div class="svc-feature">
-      <a class="svc-feature-img" href="fire-rebuild.html"><img referrerpolicy="no-referrer" loading="lazy" width="1600" height="1200" src="images/home-remodel/home-remodel-1.jpg" alt="Fire rebuild and smoke damage restoration by New Cali Construction"></a>
+      <a class="svc-feature-img" href="fire-rebuild.html"><img referrerpolicy="no-referrer" loading="lazy" width="1600" height="1200" src="images/home-remodel/home-remodel-1.jpg" sizes="(max-width: 768px) 100vw, (max-width: 1080px) 50vw, 540px" srcset="images/home-remodel/home-remodel-1-600w.jpg 600w, images/home-remodel/home-remodel-1-1200w.jpg 1200w, images/home-remodel/home-remodel-1.jpg 1600w" alt="Fire rebuild and smoke damage restoration by New Cali Construction"></a>
       <div class="svc-feature-body">
         <span class="svc-feature-tag">Fire Rebuild</span>
         <h3>Fire Rebuild &amp; Smoke Damage Restoration</h3>
@@ -2729,9 +2729,26 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 <script>
 /* Lazy-load the below-fold promo video: only fetch promo.mp4 when it scrolls near the viewport */
+/* Both videos stay on their still poster for visitors whose device asks for less
+   motion or to save data. The hero video starts only after the page has loaded,
+   so its 0.8 MB no longer competes with the first paint (the poster is preloaded). */
+var ncStill = !!((window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+  (navigator.connection && navigator.connection.saveData));
+(function() {
+  var hero = document.querySelector('.hero-vid[data-src]');
+  if (!hero || ncStill) return;
+  var start = function() {
+    hero.src = hero.getAttribute('data-src');
+    var p = hero.play();
+    if (p && p.catch) p.catch(function(){});
+  };
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
+})();
 (function() {
   var vid = document.querySelector('.promo-vid[data-src]');
   if (!vid) return;
+  if (ncStill) { vid.removeAttribute('autoplay'); return; }
   var load = function() {
     if (vid.src) return;
     vid.src = vid.getAttribute('data-src');

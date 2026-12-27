@@ -714,7 +714,7 @@ ${CITIES.slice(0, 5).map(c => `      <a href="/areas/${c.slug}/">${c.name}</a>`)
 </footer>`;
 
 const WA_AND_A11Y = `<div class="wa-wrap">
-  <div class="wa-note">
+  <div class="wa-note" aria-hidden="true">
     <span class="wa-label">For a quick response</span>
     <span style="font-size:20px;">👉</span>
   </div>

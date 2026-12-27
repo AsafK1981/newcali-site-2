@@ -194,10 +194,34 @@ const server = http.createServer((req, res) => {
     await phone.context.close();
     passed('phone optional with native required/email validation preserved');
 
+    // Spam trap: every form carries one hidden, unfocusable "botcheck" box. A real
+    // visitor never ticks it, so it is never sent; a bot that ticks it is sent with it
+    // and Web3Forms refuses that submission.
+    for (const form of forms) {
+      const { page, context } = await pageAt(form.url);
+      const trap = await page.evaluate(handler => {
+        const el = document.querySelector('form[onsubmit="' + handler + '(event)"]');
+        const boxes = el.querySelectorAll('input[name="botcheck"]');
+        const box = boxes[0];
+        return { count: boxes.length, type: box && box.type, hidden: box && box.hidden, tab: box && box.tabIndex, drawn: box ? box.getClientRects().length : -1, checked: box && box.checked };
+      }, form.handler);
+      assert.deepEqual(trap, { count: 1, type: 'checkbox', hidden: true, tab: -1, drawn: 0, checked: false }, form.url + ' spam trap');
+      await submit(page, form.handler);
+      assert.equal(await page.evaluate(() => 'botcheck' in testCalls[0].payload), false, form.url + ' real visitor never sends botcheck');
+      await context.close();
+      const bot = await pageAt(form.url);
+      await bot.page.evaluate(handler => { document.querySelector('form[onsubmit="' + handler + '(event)"] input[name="botcheck"]').checked = true; }, form.handler);
+      await submit(bot.page, form.handler);
+      assert.equal(await bot.page.evaluate(() => testCalls[0].payload.botcheck), 'on', form.url + ' a ticked trap is sent so the provider can refuse it');
+      await bot.context.close();
+    }
+    for (const rel of ['tools/area-template.html', 'tools/build-area-pages.mjs', 'tools/build-fire-rebuild-page.mjs']) assert.equal((read(rel).match(/name="botcheck"/g) || []).length, 1, rel + ' keeps the spam trap');
+    passed('all 38 forms carry one hidden spam trap that real visitors never send; generators keep it');
+
     // Generate only in a temporary sandbox. Never rewrite checked-in marketing copy.
     const generated = fs.mkdtempSync(path.join(os.tmpdir(), 'newcali-leads-'));
     fs.mkdirSync(path.join(generated, 'tools'));
-    for (const name of ['build-area-pages.mjs', 'build-fire-rebuild-page.mjs', 'area-template.html', 'build-area-page.py']) fs.copyFileSync(path.join(ROOT, 'tools', name), path.join(generated, 'tools', name));
+    for (const name of ['build-area-pages.mjs', 'build-fire-rebuild-page.mjs', 'area-template.html', 'build-area-page.py', 'responsive-images.py']) fs.copyFileSync(path.join(ROOT, 'tools', name), path.join(generated, 'tools', name));
     fs.copyFileSync(path.join(ROOT, 'kitchen.html'), path.join(generated, 'kitchen.html'));
     for (const name of ['build-area-pages.mjs', 'build-fire-rebuild-page.mjs']) execFileSync(process.execPath, [path.join(generated, 'tools', name)], { stdio: 'pipe' });
     const generatedPages = ['fire-rebuild.html', 'areas/index.html', ...fs.readdirSync(path.join(generated, 'areas')).filter(s => s !== 'index.html').map(s => 'areas/' + s + '/index.html')];
@@ -207,6 +231,7 @@ const server = http.createServer((req, res) => {
       assert.equal((html.match(/newCaliLead\.attach\(data\)/g) || []).length, (html.match(/new FormData\(e.target\)/g) || []).length, rel);
       const expectedLabel = rel === 'fire-rebuild.html' ? 'contact_form_fire_rebuild' : 'contact_form_' + rel.split('/')[1];
       if (rel !== 'areas/index.html') assert.ok(html.includes("'event_label':'" + expectedLabel + "'"), rel);
+      assert.equal((html.match(/name="botcheck"/g) || []).length, (html.match(/new FormData\(e.target\)/g) || []).length, rel + ' spam trap');
     }
     assert.ok(read('tools/area-template.html').includes('newCaliLead.attach(data)'));
     passed('both active generators preserve helper, payload integration and fire/area conversion labels');

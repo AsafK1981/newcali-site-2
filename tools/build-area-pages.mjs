@@ -759,6 +759,7 @@ const contactForm = city => `<div id="contact" class="area-sec area-sec-alt">
     <div class="area-form-box" id="cform">
       <form id="contactForm" onsubmit="submitForm(event)">
         <input type="hidden" name="access_key" value="3f2d97e0-cedd-4b40-9bfc-72cab8332e94">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
         <input type="hidden" name="subject" value="New Lead (${esc(city.name)}) - New Cali Construction Website">
         <input type="hidden" name="service_area" value="${esc(city.name)}">
         <div class="form-row">

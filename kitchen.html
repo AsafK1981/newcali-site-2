@@ -58,7 +58,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
 .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.mobile-menu{display:none;flex-direction:column;background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px}
+.mobile-menu{display:none;flex-direction:column;background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px;position:fixed;top:72px;left:0;right:0;z-index:299;box-shadow:0 8px 20px rgba(0,0,0,.08)}
 .mobile-menu.open{display:flex}
 .mobile-menu a{padding:10px 0;font-size:14px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
 .mobile-menu a:last-child{border-bottom:none}
@@ -226,6 +226,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
 
 @media(max-width:1080px){
   nav{padding:0 16px;height:64px}
+  .mobile-menu{top:64px}
   .nav-links{display:none}
   .hamburger{display:flex}
   .nav-right{display:none}
@@ -734,7 +735,7 @@ document.addEventListener('click', function(e){
 
   <div class="svc-gallery">
     <h2>Our Work</h2>
-    <p style="max-width:760px;margin:0 auto 24px;text-align:center;line-height:1.75;">Explore a <a href="project-townhouse-kitchen.html">Culver City townhouse kitchen remodel</a> with its project scope and before, during, and after photos. Planning your own kitchen? <a href="#contact">Tell us your ZIP code, what you want to change, and your ideal timeline.</a></p>
+    <p style="max-width:760px;margin:0 auto 24px;text-align:center;line-height:1.75;">Explore a <a style="color:var(--green);font-weight:600" href="project-townhouse-kitchen.html">Culver City townhouse kitchen remodel</a> with its project scope and before, during, and after photos. Planning your own kitchen? <a style="color:var(--green);font-weight:600" href="#contact">Tell us your ZIP code, what you want to change, and your ideal timeline.</a></p>
     <div class="svc-gallery-grid">
       <img fetchpriority="high" width="1600" height="1118" src="images/kitchen/kitchen-1.jpg" sizes="(max-width: 960px) 100vw, (max-width: 1080px) 940px, 500px" srcset="images/kitchen/kitchen-1-600w.jpg 600w, images/kitchen/kitchen-1-1200w.jpg 1200w, images/kitchen/kitchen-1.jpg 1600w" alt="Kitchen Remodeling">
 <img width="1600" height="1284" loading="lazy" src="images/kitchen/kitchen-2.jpg" sizes="(max-width: 960px) 100vw, (max-width: 1080px) 940px, 500px" srcset="images/kitchen/kitchen-2-600w.jpg 600w, images/kitchen/kitchen-2-1200w.jpg 1200w, images/kitchen/kitchen-2.jpg 1600w" alt="Kitchen Remodeling">

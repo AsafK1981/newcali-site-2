@@ -353,7 +353,7 @@ body::before {
 }
 
 /* Ensure all content sits above the texture */
-nav, section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
+section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
   position: relative;
   z-index: 1;
 }
@@ -368,11 +368,11 @@ nav, section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
 .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.mobile-menu{display:none;flex-direction:column;background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px}
+.mobile-menu{display:none;flex-direction:column;background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px;position:fixed;top:72px;left:0;right:0;z-index:299;box-shadow:0 8px 20px rgba(0,0,0,.08)}
 .mobile-menu.open{display:flex}
 .mobile-menu a{padding:10px 0;font-size:14px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
 .mobile-menu a:last-child{border-bottom:none}
-@media(max-width:1080px){.hamburger{display:flex}.nav-links{display:none}.nav-right{display:none}}
+@media(max-width:1080px){.hamburger{display:flex}.nav-links{display:none}.nav-right{display:none}.mobile-menu{top:64px}}
 .port-hero-content { position:relative; z-index:1; }
 .port-hero h1 { font-family:'Merriweather',serif; font-size:clamp(36px,5vw,60px); font-weight:700; color:white; margin-bottom:16px; line-height:1.15; }
 .port-hero p { font-size:18px; color:rgba(255,255,255,.85); max-width:580px; margin:0 auto 32px; line-height:1.7; font-weight:300; }

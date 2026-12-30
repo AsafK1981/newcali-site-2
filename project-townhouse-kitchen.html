@@ -57,7 +57,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--white);heig
 .hamburger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
 .hamburger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-.mobile-menu{display:none;flex-direction:column;background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px}
+.mobile-menu{display:none;flex-direction:column;background:var(--white);border-bottom:1px solid var(--border);padding:12px 24px;position:fixed;top:72px;left:0;right:0;z-index:299;box-shadow:0 8px 20px rgba(0,0,0,.08)}
 .mobile-menu.open{display:flex}
 .mobile-menu a{padding:10px 0;font-size:14px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)}
 .mobile-menu a:last-child{border-bottom:none}
@@ -225,6 +225,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:52px 60px 
 
 @media(max-width:1080px){
   nav{padding:0 16px;height:64px}
+  .mobile-menu{top:64px}
   .nav-links{display:none}
   .hamburger{display:flex}
   .nav-right{display:none}
@@ -365,7 +366,7 @@ body::before {
 }
 
 /* Ensure all content sits above the texture */
-nav, section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
+section, footer, div.trust, .wa-float, .cursor-dot, .cursor-ring {
   position: relative;
   z-index: 1;
 }
